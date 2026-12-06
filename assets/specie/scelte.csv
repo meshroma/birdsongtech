@@ -3,7 +3,7 @@ ANTCER,,zoom=0.7
 ATHNOC,,y=0.33
 AYTFUL,,meta-alta
 BOTSTE,,alto zoom=0.75
-BUTBUT,,alto
+BUTBUT,,zoom=0.7 y=0.3
 CERBRA,,ruota=90
 CICCIC,,zoom=0.6
 CORCOR,,alto
@@ -11,7 +11,7 @@ EMBSCH,,meta-alta
 FALCOL,,zoom=0.85
 FALELE,,zoom=0.7
 FALSUB,,alto zoom=0.8
-FALTIN,,alto
+FALTIN,,zoom=0.7 alto
 JYNTOR,,alto zoom=0.75
 LANMIN,,alto zoom=0.8
 LARMEL,,zoom=0.7
@@ -34,3 +34,11 @@ STUVUL,,alto
 TADFER,,zoom=0.8
 TRIOCH,,x=0.3
 ZAPPAR,,zoom=0.85
+ACCGEN,,zoom=0.55 y=0.3
+STRALU,,zoom=0.7
+CICNIG,,zoom=0.5
+FRIMON,,zoom=0.55
+DENMAJ,,zoom=0.7
+COLLIV,,zoom=0.7
+IXOMIN,,zoom=0.7
+FRICOE,,zoom=0.5

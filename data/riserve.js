@@ -1,5 +1,5 @@
 window.BIRDSONG_RISERVE = {
- "aggiornato": "2026-12-06 17:25:03",
+ "aggiornato": "2026-12-06 18:33:27",
  "specie_totali": 4,
  "riserve": [
   {

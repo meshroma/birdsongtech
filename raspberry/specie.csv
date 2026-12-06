@@ -1,229 +1,249 @@
-codice,nome_ita,nome_sci,presenza
-ACRARU,Cannareccione,Acrocephalus arundinaceus,"M reg, B"
-ACRMEL,Forapaglie castagnolo,Acrocephalus melanopogon,"M reg, W"
-ACRSCI,Cannaiola comune,Acrocephalus scirpaceus,"M reg, B"
-ACTHYP,Piro piro piccolo,Actitis hypoleucos,"M reg, S, W irr"
-AEGCAU,Codibugnolo,Aegithalos caudatus,"S, B?"
-ALAARV,Allodola,Alauda arvensis,"M reg, W, S, B"
-ALCATT,Martin pescatore,Alcedo atthis,"M reg, W, S, B?"
-ANACRE,Alzavola,Anas crecca,"M reg, W"
-ANAPLA,Germano reale,Anas platyrhynchos,"M reg, W, S, B"
-ANTPRA,Pispola,Anthus pratensis,"M reg, W"
-ANTSPI,Spioncello,Anthus spinoletta,"M reg, W"
-APUAPU,Rondone comune,Apus apus,M reg
-ARDALB,Airone bianco maggiore,Ardea alba,"M reg, W, S irr"
-ARDCIN,Airone cenerino,Ardea cinerea,"M reg, W, S"
-ARDPUR,Airone rosso,Ardea purpurea,"M reg, B?"
-ARDRAL,Sgarza ciuffetto,Ardeola ralloides,M reg
-ASIFLA,Gufo di palude,Asio flammeus,"M reg, W irr"
-ATHNOC,Civetta,Athene noctua,"S, B"
-AYTFER,Moriglione,Aythya ferina,"M reg, W irr"
-AYTNYR,Moretta tabaccata,Aythya nyroca,"M reg, W irr"
-BOTSTE,Tarabuso,Botaurus stellaris,"M reg, W, S irr"
-BUBIBI,Airone guardabuoi,Bubulcus ibis,"B?, W"
-BUTBUT,Poiana,Buteo buteo,"M reg, W"
-CALALB,Piovanello tridattilo,Calidris alba,"M reg, W irr"
-CALALP,Piovanello pancianera,Calidris alpina,"M reg, W irr"
-CALDIO,Berta maggiore,Calonectris diomedea,"M reg, W irr"
-CALFER,Piovanello comune,Calidris ferruginea,M reg
-CALMIN,Gambecchio comune,Calidris minuta,M reg
-CALPUG,Combattente,Calidris pugnax,M reg
-CARCAR,Cardellino,Carduelis carduelis,"S, B, M reg"
-CETCET,Usignolo di fiume,Cettia cetti,"S, B"
-CHAALE,Fratino,Charadrius alexandrinus,"M reg, W, B irr"
-CHADUB,Corriere piccolo,Charadrius dubius,"M reg, B, W irr"
-CHAHIA,Corriere grosso,Charadrius hiaticula,"M reg, W irr"
-CHLCHL,Verdone,Chloris chloris,"S, B, M reg"
-CIRAER,Falco di palude,Circus aeruginosus,"M reg, W"
-CISJUN,Beccamoschino,Cisticola juncidis,"S, B"
-CORCOR,Cornacchia grigia,Corvus corone,"S, B"
-CORMON,Taccola,Corvus monedula,S
-CYACAE,Cinciarella,Cyanistes caeruleus,"W, S, B"
-CYASVE,Pettazzurro,Cyanecula svecica,"M reg, W irr"
-DELURB,Balestruccio,Delichon urbicum,"M reg, W irr"
-EGRGAR,Garzetta,Egretta garzetta,"M reg, W, S"
-EMBCAL,Strillozzo,Emberiza calandra,"S, B, W"
-EMBSCH,Migliarino di palude,Emberiza schoeniclus,"M reg, W"
-ERIRUB,Pettirosso,Erithacus rubecula,"M reg, W"
-FALPER,Falco pellegrino,Falco peregrinus,"M reg, W irr"
-FALTIN,Gheppio,Falco tinnunculus,"S, B"
-FRICOE,Fringuello,Fringilla coelebs,"M reg, W"
-FULATR,Folaga,Fulica atra,"M reg, W, S, B"
-GALCHL,Gallinella d'acqua,Gallinula chloropus,"S, B, M reg, W"
-GALCRI,Cappellaccia,Galerida cristata,"S, B"
-GALGAL,Beccaccino,Gallinago gallinago,"M reg, W"
-HAEOST,Beccaccia di mare,Haematopus ostralegus,M reg
-HIMHIM,Cavaliere d'Italia,Himantopus himantopus,M reg
-HIRRUS,Rondine,Hirundo rustica,"M reg, B, W irr"
-IXOMIN,Tarabusino,Ixobrychus minutus,"M reg, B"
-JYNTOR,Torcicollo,Jynx torquilla,"M reg, W irr"
-LARAUD,Gabbiano corso,Larus audouinii,"M reg, S irr"
-LARMEL,Gabbiano corallino,Larus melanocephalus,"M reg, W irr"
-LARMIC,Gabbiano reale,Larus michahellis,"M reg, W"
-LARRID,Gabbiano comune,Larus ridibundus,"M reg, W"
-LINCAN,Fanello,Linaria cannabina,"M reg, W irr"
-LUSMEG,Usignolo,Luscinia megarhynchos,"M reg, B"
-MARPEN,Fischione,Mareca penelope,"M reg, W irr"
-MARSTR,Canapiglia,Mareca strepera,"M reg, W irr"
-MERAPI,Gruccione,Merops apiaster,M reg
-MILMIG,Nibbio bruno,Milvus migrans,M reg
-MILMIL,Nibbio reale,Milvus milvus,"M reg, W irr"
-MORBAS,Sula,Morus bassanus,"M reg, W irr"
-MOTALB,Ballerina bianca,Motacilla alba,"S, B, M reg, W"
-MOTCIN,Ballerina gialla,Motacilla cinerea,"M reg, W irr"
-MOTFLA,Cutrettola,Motacilla flava,M reg
-NUMPHA,Chiurlo piccolo,Numenius phaeopus,M reg
-NYCNYC,Nitticora,Nycticorax nycticorax,"M reg, B irr"
-OENOEN,Culbianco,Oenanthe oenanthe,M reg
-PARMAJ,Cinciallegra,Parus major,"S, B"
-PASITA,Passera d'Italia,Passer italiae,"S, B"
-PASMON,Passera mattugia,Passer montanus,"S, B, W"
-PHACAR,Cormorano,Phalacrocorax carbo,"M reg, W"
-PHOOCH,Codirosso spazzacamino,Phoenicurus ochruros,"M reg, W"
-PHOPHO,Codirosso comune,Phoenicurus phoenicurus,M reg
-PHYCOL,Luì piccolo,Phylloscopus collybita,"M reg, W"
-PHYTRI,Luì piccolo siberiano,Phylloscopus tristis,"M reg, W"
-PICPIC,Gazza,Pica pica,"S, B"
-PLALEU,Spatola,Platalea leucorodia,"M reg, W irr"
-PLEFAL,Mignattaio,Plegadis falcinellus,"M reg, W irr"
-PODCRI,Svasso maggiore,Podiceps cristatus,"M reg, W"
-PRUMOD,Passera scopaiola,Prunella modularis,"M reg, W"
-PUFYEL,Berta minore,Puffinus yelkouan,"M reg, W irr"
-RALAQU,Porciglione,Rallus aquaticus,"M reg, W, S, B"
-REMPEN,Pendolino,Remiz pendulinus,"M reg, W"
-RIPRIP,Topino,Riparia riparia,M reg
-SAXRUB,Stiaccino,Saxicola rubetra,M reg
-SAXTOR,Saltimpalo,Saxicola torquatus,"S, B, M reg, W"
-SERSER,Verzellino,Serinus serinus,"S, B, M reg, W"
-SPACLY,Mestolone,Spatula clypeata,"M reg, W"
-SPAQUE,Marzaiola,Spatula querquedula,M reg
-STRDEC,Tortora dal collare,Streptopelia decaocto,"S, B"
-STRTUR,Tortora selvatica,Streptopelia turtur,M reg
-STUVUL,Storno,Sturnus vulgaris,"M reg, W, S, B"
-SYLATR,Capinera,Sylvia atricapilla,"S, B, M reg"
-SYLCAN,Sterpazzolina,Sylvia cantillans,"M reg, B?"
-SYLMEL,Occhiocotto,Sylvia melanocephala,"S, B"
-TACRUF,Tuffetto,Tachybaptus ruficollis,"M reg, W, S, B"
-TADTAD,Volpoca,Tadorna tadorna,"M reg, W irr"
-THASAN,Beccapesci,Thalasseus sandvicensis,"M reg, W"
-TRIGLA,Piro piro boschereccio,Tringa glareola,M reg
-TRINEB,Pantana,Tringa nebularia,M reg
-TRIOCH,Piro piro culbianco,Tringa ochropus,M reg
-TRITOT,Pettegola,Tringa totanus,M reg
-TROTRO,Scricciolo,Troglodytes troglodytes,"M reg, S, B"
-TURMER,Merlo,Turdus merula,"S, B, M reg"
-TURPHI,Tordo bottaccio,Turdus philomelos,"M reg, W"
-UPUEPO,Upupa,Upupa epops,M reg
-VANVAN,Pavoncella,Vanellus vanellus,"M reg, W"
-ANSANS,Oca selvatica,Anser anser,
-ANSALB,Oca lombardella maggiore,Anser albifrons,
-MELFUS,Orco marino,Melanitta fusca,
-MELNIG,Orchetto marino,Melanitta nigra,
-MERMER,Smergo maggiore,Mergus merganser,
-MERSER,Smergo minore,Mergus serrator,
-TADFER,Casarca,Tadorna ferruginea,
-NETRUF,Fistione turco,Netta rufina,
-AYTFUL,Moretta,Aythya fuligula,
-ANAACU,Codone,Anas acuta,
-PODNIG,Svasso piccolo,Podiceps nigricollis,
-PHOROS,Fenicottero,Phoenicopterus roseus,
-COLPAL,Colombaccio,Columba palumbus,
-CAPEUR,Succiacapre,Caprimulgus europaeus,
-APUMEL,Rondone maggiore,Apus melba,
-APUPAL,Rondone pallido,Apus pallidus,
-CUCCAN,Cuculo,Cuculus canorus,
-CLAGLA,Cuculo dal ciuffo,Clamator glandarius,
-PORPOR,Voltolino,Porzana porzana,
-ZAPPAR,Schiribilla,Zapornia parva,
-ZAPPUS,Schiribilla grigiata,Zapornia pusilla,
-GRUGRU,Gru,Grus grus,
-GAVSTE,Strolaga minore,Gavia stellata,
-GAVARC,Strolaga mezzana,Gavia arctica,
-BULBUL,Petrello di Bulwer,Bulweria bulwerii,
-CICCIC,Cicogna bianca,Ciconia ciconia,
-BUROED,Occhione,Burhinus oedicnemus,
-RECAVO,Avocetta,Recurvirostra avosetta,
-PLUSQU,Pivieressa,Pluvialis squatarola,
-PLUAPR,Piviere dorato,Pluvialis apricaria,
-CHAMOR,Piviere tortolino,Charadrius morinellus,
-NUMARQ,Chiurlo,Numenius arquata,
-LIMLAP,Pittima minore,Limosa lapponica,
-LIMLIM,Pittima reale,Limosa limosa,
-AREINT,Voltapietre,Arenaria interpres,
-CALCAN,Piovanello maggiore,Calidris canutus,
-CALFAL,Gambecchio frullino,Calidris falcinellus,
-CALTEM,Gambecchio nano,Calidris temminckii,
-LYMMIN,Frullino,Lymnocryptes minimus,
-TRIERY,Totano moro,Tringa erythropus,
-TRISTA,Albastrello,Tringa stagnatilis,
-GLAPRA,Pernice di mare,Glareola pratincola,
-HYDMIN,Gabbianello,Hydrocoloeus minutus,
-CHRGEN,Gabbiano roseo,Chroicocephalus genei,
-LARCAN,Gavina,Larus canus,
-LARFUS,Zafferano,Larus fuscus,
-GELNIL,Sterna zampenere,Gelochelidon nilotica,
-HYDCAS,Sterna maggiore,Hydroprogne caspia,
-CHLHYB,Mignattino piombato,Chlidonias hybrida,
-CHLLEU,Mignattino alibianche,Chlidonias leucopterus,
-CHLNIG,Mignattino,Chlidonias niger,
-STEHIR,Sterna comune,Sterna hirundo,
-STEPAR,Labbo,Stercorarius parasiticus,
-STEPOM,Stercorario mezzano,Stercorarius pomarinus,
-OTUSCO,Arbagianni,Otus scops,
-ASIOTU,Gufo comune,Asio otus,
-PANHAL,Falco pescatore,Pandion haliaetus,
-PERAPI,Falco pecchiaiolo,Pernis apivorus,
-CIRGAL,Biancone,Circaetus gallicus,
-HIEPEN,Aquila minore,Hieraaetus pennatus,
-CIRCYA,Albanella reale,Circus cyaneus,
-CIRPYG,Albanella minore,Circus pygargus,
-ACCNIS,Sparviere,Accipiter nisus,
-PICVIR,Picchio verde,Picus viridis,
-FALELE,Falco della regina,Falco eleonorae,
-FALCOL,Smeriglio,Falco columbarius,
-FALSUB,Lodolaio,Falco subbuteo,
-FALCHE,Sacro,Falco cherrug,
-FALBIA,Lanario,Falco biarmicus,
-LANCOL,Averla piccola,Lanius collurio,
-LANMIN,Averla cenerina,Lanius minor,
-LANEXC,Averla maggiore,Lanius excubitor,
-LANSEN,Averla capirossa,Lanius senator,
-CALBRA,Calandrella,Calandrella brachydactyla,
-LULARB,Tottavilla,Lullula arborea,
-PANBIA,Basettino,Panurus biarmicus,
-HIPPOL,Canapino,Hippolais polyglotta,
-HIPICT,Canapino maggiore,Hippolais icterina,
-ACRSCH,Forapaglie,Acrocephalus schoenobaenus,
-ACRAGR,Cannaiola di Jerdon,Acrocephalus agricola,
-LOCLUS,Salciaola,Locustella luscinioides,
-CECDAU,Rondine rossiccia,Cecropis daurica,
-PHYSIB,Luì verde,Phylloscopus sibilatrix,
-PHYTRO,Luì grosso,Phylloscopus trochilus,
-SYLBOR,Beccafico,Sylvia borin,
-CURCUR,Bigiarella,Curruca curruca,
-CURSUB,Sterpazzolina di Moltoni,Curruca subalpina,
-CURCOM,Sterpazzola,Curruca communis,
-CURUND,Magnanina,Curruca undata,
-CERBRA,Rampichino,Certhia brachydactyla,
-MUSSTR,Pigliamosche,Muscicapa striata,
-FICHYP,Balia nera,Ficedula hypoleuca,
-FICALB,Balia dal collare,Ficedula albicollis,
-MONSOL,Passero solitario,Monticola solitarius,
-OENHIS,Monachella,Oenanthe hispanica,
-REGREG,Regolo,Regulus regulus,
-REGIGN,Fiorrancino,Regulus ignicapilla,
-ANTTRI,Prispolone,Anthus trivialis,
-ANTCER,Pispola golarossa,Anthus cervinus,
-ANTRIC,Calandro maggiore,Anthus richardi,
-ANTCAM,Calandro,Anthus campestris,
-MOTCIT,Cutrettola testagialla orientale,Motacilla citreola,
-COCCOC,Frosone,Coccothraustes coccothraustes,
-SPISPI,Lucherino,Spinus spinus,
-EMBCIA,Zigolo muciatto,Emberiza cia,
-EMBHOR,Ortolano,Emberiza hortulana,
-EMBCIR,Zigolo nero,Emberiza cirlus,
-CORGAR,Ghiandaia marina,Coracias garrulus,
-PASHIS,Passera sarda,Passer hispaniolensis,
-THRAET,Ibis sacro,Threskiornis aethiopicus,
-STEALB,Fraticello,Sternula albifrons,
-MICPYG,Marangone minore,Microcarbo pygmaeus,
+codice,nome_ita,nome_sci,presenza,presenza_cn
+ACRARU,Cannareccione,Acrocephalus arundinaceus,"M reg, B",
+ACRMEL,Forapaglie castagnolo,Acrocephalus melanopogon,"M reg, W",
+ACRSCI,Cannaiola comune,Acrocephalus scirpaceus,"M reg, B",
+ACTHYP,Piro piro piccolo,Actitis hypoleucos,"M reg, S, W irr",M
+AEGCAU,Codibugnolo,Aegithalos caudatus,"S, B?","S, B"
+ALAARV,Allodola,Alauda arvensis,"M reg, W, S, B","S, B, W"
+ALCATT,Martin pescatore,Alcedo atthis,"M reg, W, S, B?","S, B"
+ANACRE,Alzavola,Anas crecca,"M reg, W",
+ANAPLA,Germano reale,Anas platyrhynchos,"M reg, W, S, B","S, B, W"
+ANTPRA,Pispola,Anthus pratensis,"M reg, W","W, M"
+ANTSPI,Spioncello,Anthus spinoletta,"M reg, W",
+APUAPU,Rondone comune,Apus apus,M reg,"B, M"
+ARDALB,Airone bianco maggiore,Ardea alba,"M reg, W, S irr",
+ARDCIN,Airone cenerino,Ardea cinerea,"M reg, W, S","S, W, M"
+ARDPUR,Airone rosso,Ardea purpurea,"M reg, B?",
+ARDRAL,Sgarza ciuffetto,Ardeola ralloides,M reg,
+ASIFLA,Gufo di palude,Asio flammeus,"M reg, W irr",
+ATHNOC,Civetta,Athene noctua,"S, B","S, B"
+AYTFER,Moriglione,Aythya ferina,"M reg, W irr",
+AYTNYR,Moretta tabaccata,Aythya nyroca,"M reg, W irr",
+BOTSTE,Tarabuso,Botaurus stellaris,"M reg, W, S irr",
+BUBIBI,Airone guardabuoi,Bubulcus ibis,"B?, W",S
+BUTBUT,Poiana,Buteo buteo,"M reg, W","S, B"
+CALALB,Piovanello tridattilo,Calidris alba,"M reg, W irr",
+CALALP,Piovanello pancianera,Calidris alpina,"M reg, W irr",
+CALDIO,Berta maggiore,Calonectris diomedea,"M reg, W irr",
+CALFER,Piovanello comune,Calidris ferruginea,M reg,
+CALMIN,Gambecchio comune,Calidris minuta,M reg,
+CALPUG,Combattente,Calidris pugnax,M reg,
+CARCAR,Cardellino,Carduelis carduelis,"S, B, M reg","S, B"
+CETCET,Usignolo di fiume,Cettia cetti,"S, B","S, B"
+CHAALE,Fratino,Charadrius alexandrinus,"M reg, W, B irr",
+CHADUB,Corriere piccolo,Charadrius dubius,"M reg, B, W irr",
+CHAHIA,Corriere grosso,Charadrius hiaticula,"M reg, W irr",
+CHLCHL,Verdone,Chloris chloris,"S, B, M reg","S, B"
+CIRAER,Falco di palude,Circus aeruginosus,"M reg, W",M
+CISJUN,Beccamoschino,Cisticola juncidis,"S, B","S, B"
+CORCOR,Cornacchia grigia,Corvus corone,"S, B","S, B"
+CORMON,Taccola,Corvus monedula,S,"S, B"
+CYACAE,Cinciarella,Cyanistes caeruleus,"W, S, B","S, B"
+CYASVE,Pettazzurro,Cyanecula svecica,"M reg, W irr",
+DELURB,Balestruccio,Delichon urbicum,"M reg, W irr","B, M"
+EGRGAR,Garzetta,Egretta garzetta,"M reg, W, S",M
+EMBCAL,Strillozzo,Emberiza calandra,"S, B, W","S, B"
+EMBSCH,Migliarino di palude,Emberiza schoeniclus,"M reg, W",
+ERIRUB,Pettirosso,Erithacus rubecula,"M reg, W","S, B, W"
+FALPER,Falco pellegrino,Falco peregrinus,"M reg, W irr","S, M"
+FALTIN,Gheppio,Falco tinnunculus,"S, B","S, B"
+FRICOE,Fringuello,Fringilla coelebs,"M reg, W","S, B, W"
+FULATR,Folaga,Fulica atra,"M reg, W, S, B",
+GALCHL,Gallinella d'acqua,Gallinula chloropus,"S, B, M reg, W","S, B"
+GALCRI,Cappellaccia,Galerida cristata,"S, B","S, B"
+GALGAL,Beccaccino,Gallinago gallinago,"M reg, W",
+HAEOST,Beccaccia di mare,Haematopus ostralegus,M reg,
+HIMHIM,Cavaliere d'Italia,Himantopus himantopus,M reg,
+HIRRUS,Rondine,Hirundo rustica,"M reg, B, W irr",B
+IXOMIN,Tarabusino,Ixobrychus minutus,"M reg, B",
+JYNTOR,Torcicollo,Jynx torquilla,"M reg, W irr","B, W, M"
+LARAUD,Gabbiano corso,Larus audouinii,"M reg, S irr",
+LARMEL,Gabbiano corallino,Larus melanocephalus,"M reg, W irr",
+LARMIC,Gabbiano reale,Larus michahellis,"M reg, W",
+LARRID,Gabbiano comune,Larus ridibundus,"M reg, W",
+LINCAN,Fanello,Linaria cannabina,"M reg, W irr","B, W, M"
+LUSMEG,Usignolo,Luscinia megarhynchos,"M reg, B","B, M"
+MARPEN,Fischione,Mareca penelope,"M reg, W irr",
+MARSTR,Canapiglia,Mareca strepera,"M reg, W irr",
+MERAPI,Gruccione,Merops apiaster,M reg,"B, M"
+MILMIG,Nibbio bruno,Milvus migrans,M reg,"B, M"
+MILMIL,Nibbio reale,Milvus milvus,"M reg, W irr","S, B, W"
+MORBAS,Sula,Morus bassanus,"M reg, W irr",
+MOTALB,Ballerina bianca,Motacilla alba,"S, B, M reg, W","S, B"
+MOTCIN,Ballerina gialla,Motacilla cinerea,"M reg, W irr","S, B"
+MOTFLA,Cutrettola,Motacilla flava,M reg,
+NUMPHA,Chiurlo piccolo,Numenius phaeopus,M reg,
+NYCNYC,Nitticora,Nycticorax nycticorax,"M reg, B irr",
+OENOEN,Culbianco,Oenanthe oenanthe,M reg,M
+PARMAJ,Cinciallegra,Parus major,"S, B","S, B"
+PASITA,Passera d'Italia,Passer italiae,"S, B","S, B"
+PASMON,Passera mattugia,Passer montanus,"S, B, W","S, B"
+PHACAR,Cormorano,Phalacrocorax carbo,"M reg, W",
+PHOOCH,Codirosso spazzacamino,Phoenicurus ochruros,"M reg, W","B, W, M"
+PHOPHO,Codirosso comune,Phoenicurus phoenicurus,M reg,"B, M"
+PHYCOL,Luì piccolo,Phylloscopus collybita,"M reg, W","B, W"
+PHYTRI,Luì piccolo siberiano,Phylloscopus tristis,"M reg, W",
+PICPIC,Gazza,Pica pica,"S, B","S, B"
+PLALEU,Spatola,Platalea leucorodia,"M reg, W irr",
+PLEFAL,Mignattaio,Plegadis falcinellus,"M reg, W irr",
+PODCRI,Svasso maggiore,Podiceps cristatus,"M reg, W",
+PRUMOD,Passera scopaiola,Prunella modularis,"M reg, W","W, M"
+PUFYEL,Berta minore,Puffinus yelkouan,"M reg, W irr",
+RALAQU,Porciglione,Rallus aquaticus,"M reg, W, S, B",
+REMPEN,Pendolino,Remiz pendulinus,"M reg, W",
+RIPRIP,Topino,Riparia riparia,M reg,M
+SAXRUB,Stiaccino,Saxicola rubetra,M reg,M
+SAXTOR,Saltimpalo,Saxicola torquatus,"S, B, M reg, W","S, B"
+SERSER,Verzellino,Serinus serinus,"S, B, M reg, W","S, B"
+SPACLY,Mestolone,Spatula clypeata,"M reg, W",
+SPAQUE,Marzaiola,Spatula querquedula,M reg,
+STRDEC,Tortora dal collare,Streptopelia decaocto,"S, B",S
+STRTUR,Tortora selvatica,Streptopelia turtur,M reg,B
+STUVUL,Storno,Sturnus vulgaris,"M reg, W, S, B","S, B, W"
+SYLATR,Capinera,Sylvia atricapilla,"S, B, M reg","S, B"
+SYLCAN,Sterpazzolina,Sylvia cantillans,"M reg, B?",B
+SYLMEL,Occhiocotto,Sylvia melanocephala,"S, B","S, B"
+TACRUF,Tuffetto,Tachybaptus ruficollis,"M reg, W, S, B",
+TADTAD,Volpoca,Tadorna tadorna,"M reg, W irr",
+THASAN,Beccapesci,Thalasseus sandvicensis,"M reg, W",
+TRIGLA,Piro piro boschereccio,Tringa glareola,M reg,
+TRINEB,Pantana,Tringa nebularia,M reg,
+TRIOCH,Piro piro culbianco,Tringa ochropus,M reg,
+TRITOT,Pettegola,Tringa totanus,M reg,
+TROTRO,Scricciolo,Troglodytes troglodytes,"M reg, S, B","S, B"
+TURMER,Merlo,Turdus merula,"S, B, M reg","S, B"
+TURPHI,Tordo bottaccio,Turdus philomelos,"M reg, W","W, M"
+UPUEPO,Upupa,Upupa epops,M reg,B
+VANVAN,Pavoncella,Vanellus vanellus,"M reg, W",
+ANSANS,Oca selvatica,Anser anser,,
+ANSALB,Oca lombardella maggiore,Anser albifrons,,
+MELFUS,Orco marino,Melanitta fusca,,
+MELNIG,Orchetto marino,Melanitta nigra,,
+MERMER,Smergo maggiore,Mergus merganser,,
+MERSER,Smergo minore,Mergus serrator,,
+TADFER,Casarca,Tadorna ferruginea,,
+NETRUF,Fistione turco,Netta rufina,,
+AYTFUL,Moretta,Aythya fuligula,,
+ANAACU,Codone,Anas acuta,,
+PODNIG,Svasso piccolo,Podiceps nigricollis,,
+PHOROS,Fenicottero,Phoenicopterus roseus,,
+COLPAL,Colombaccio,Columba palumbus,,"S, B, M"
+CAPEUR,Succiacapre,Caprimulgus europaeus,,"B, M"
+APUMEL,Rondone maggiore,Apus melba,,M
+APUPAL,Rondone pallido,Apus pallidus,,M
+CUCCAN,Cuculo,Cuculus canorus,,"B, M"
+CLAGLA,Cuculo dal ciuffo,Clamator glandarius,,M
+PORPOR,Voltolino,Porzana porzana,,
+ZAPPAR,Schiribilla,Zapornia parva,,
+ZAPPUS,Schiribilla grigiata,Zapornia pusilla,,
+GRUGRU,Gru,Grus grus,,
+GAVSTE,Strolaga minore,Gavia stellata,,
+GAVARC,Strolaga mezzana,Gavia arctica,,
+BULBUL,Petrello di Bulwer,Bulweria bulwerii,,
+CICCIC,Cicogna bianca,Ciconia ciconia,,
+BUROED,Occhione,Burhinus oedicnemus,,"B, W, M"
+RECAVO,Avocetta,Recurvirostra avosetta,,
+PLUSQU,Pivieressa,Pluvialis squatarola,,
+PLUAPR,Piviere dorato,Pluvialis apricaria,,
+CHAMOR,Piviere tortolino,Charadrius morinellus,,
+NUMARQ,Chiurlo,Numenius arquata,,
+LIMLAP,Pittima minore,Limosa lapponica,,
+LIMLIM,Pittima reale,Limosa limosa,,
+AREINT,Voltapietre,Arenaria interpres,,
+CALCAN,Piovanello maggiore,Calidris canutus,,
+CALFAL,Gambecchio frullino,Calidris falcinellus,,
+CALTEM,Gambecchio nano,Calidris temminckii,,
+LYMMIN,Frullino,Lymnocryptes minimus,,
+TRIERY,Totano moro,Tringa erythropus,,
+TRISTA,Albastrello,Tringa stagnatilis,,
+GLAPRA,Pernice di mare,Glareola pratincola,,
+HYDMIN,Gabbianello,Hydrocoloeus minutus,,
+CHRGEN,Gabbiano roseo,Chroicocephalus genei,,
+LARCAN,Gavina,Larus canus,,
+LARFUS,Zafferano,Larus fuscus,,
+GELNIL,Sterna zampenere,Gelochelidon nilotica,,
+HYDCAS,Sterna maggiore,Hydroprogne caspia,,
+CHLHYB,Mignattino piombato,Chlidonias hybrida,,
+CHLLEU,Mignattino alibianche,Chlidonias leucopterus,,
+CHLNIG,Mignattino,Chlidonias niger,,
+STEHIR,Sterna comune,Sterna hirundo,,
+STEPAR,Labbo,Stercorarius parasiticus,,
+STEPOM,Stercorario mezzano,Stercorarius pomarinus,,
+OTUSCO,Arbagianni,Otus scops,,"B, M"
+ASIOTU,Gufo comune,Asio otus,,"S, B, W"
+PANHAL,Falco pescatore,Pandion haliaetus,,
+PERAPI,Falco pecchiaiolo,Pernis apivorus,,M
+CIRGAL,Biancone,Circaetus gallicus,,"B, M"
+HIEPEN,Aquila minore,Hieraaetus pennatus,,
+CIRCYA,Albanella reale,Circus cyaneus,,"W, M"
+CIRPYG,Albanella minore,Circus pygargus,,"B, M"
+ACCNIS,Sparviere,Accipiter nisus,,"S, B"
+PICVIR,Picchio verde,Picus viridis,,"S, B"
+FALELE,Falco della regina,Falco eleonorae,,
+FALCOL,Smeriglio,Falco columbarius,,
+FALSUB,Lodolaio,Falco subbuteo,,"B, M"
+FALCHE,Sacro,Falco cherrug,,
+FALBIA,Lanario,Falco biarmicus,,
+LANCOL,Averla piccola,Lanius collurio,,B
+LANMIN,Averla cenerina,Lanius minor,,B
+LANEXC,Averla maggiore,Lanius excubitor,,
+LANSEN,Averla capirossa,Lanius senator,,B
+CALBRA,Calandrella,Calandrella brachydactyla,,B
+LULARB,Tottavilla,Lullula arborea,,"S, B"
+PANBIA,Basettino,Panurus biarmicus,,
+HIPPOL,Canapino,Hippolais polyglotta,,
+HIPICT,Canapino maggiore,Hippolais icterina,,
+ACRSCH,Forapaglie,Acrocephalus schoenobaenus,,
+ACRAGR,Cannaiola di Jerdon,Acrocephalus agricola,,
+LOCLUS,Salciaola,Locustella luscinioides,,
+CECDAU,Rondine rossiccia,Cecropis daurica,,
+PHYSIB,Luì verde,Phylloscopus sibilatrix,,M
+PHYTRO,Luì grosso,Phylloscopus trochilus,,M
+SYLBOR,Beccafico,Sylvia borin,,
+CURCUR,Bigiarella,Curruca curruca,,
+CURSUB,Sterpazzolina di Moltoni,Curruca subalpina,,
+CURCOM,Sterpazzola,Curruca communis,,B
+CURUND,Magnanina,Curruca undata,,S
+CERBRA,Rampichino,Certhia brachydactyla,,"S, B"
+MUSSTR,Pigliamosche,Muscicapa striata,,"B, M"
+FICHYP,Balia nera,Ficedula hypoleuca,,M
+FICALB,Balia dal collare,Ficedula albicollis,,
+MONSOL,Passero solitario,Monticola solitarius,,
+OENHIS,Monachella,Oenanthe hispanica,,B
+REGREG,Regolo,Regulus regulus,,W
+REGIGN,Fiorrancino,Regulus ignicapilla,,W
+ANTTRI,Prispolone,Anthus trivialis,,
+ANTCER,Pispola golarossa,Anthus cervinus,,
+ANTRIC,Calandro maggiore,Anthus richardi,,
+ANTCAM,Calandro,Anthus campestris,,"B, M"
+MOTCIT,Cutrettola testagialla orientale,Motacilla citreola,,
+COCCOC,Frosone,Coccothraustes coccothraustes,,"S, W"
+SPISPI,Lucherino,Spinus spinus,,"W, M"
+EMBCIA,Zigolo muciatto,Emberiza cia,,
+EMBHOR,Ortolano,Emberiza hortulana,,
+EMBCIR,Zigolo nero,Emberiza cirlus,,"S, B"
+CORGAR,Ghiandaia marina,Coracias garrulus,,B
+PASHIS,Passera sarda,Passer hispaniolensis,,
+THRAET,Ibis sacro,Threskiornis aethiopicus,,
+STEALB,Fraticello,Sternula albifrons,,
+MICPYG,Marangone minore,Microcarbo pygmaeus,,
+ACCGEN,Astore,Accipiter gentilis,,
+STRALU,Allocco,Strix aluco,,"S, B"
+TYTALB,Barbagianni,Tyto alba,,"S, B"
+CICNIG,Cicogna nera,Ciconia nigra,,M
+MELCAL,Calandra,Melanocorypha calandra,,"S, B"
+COTCOT,Quaglia,Coturnix coturnix,,B
+PHACOL,Fagiano comune,Phasianus colchicus,,S
+EMBMEL,Zigolo capinero,Emberiza melanocephala,,"B, M"
+DENMAJ,Picchio rosso maggiore,Dendrocopos major,,"S, B"
+DRYMIN,Picchio rosso minore,Dryobates minor,,"S, B"
+SITEUR,Picchio muratore,Sitta europaea,,"S, B"
+ORIORI,Rigogolo,Oriolus oriolus,,"B, M"
+PERATE,Cincia mora,Periparus ater,,"W, M"
+TURILI,Tordo sassello,Turdus iliacus,,"W, M"
+TURVIS,Tordela,Turdus viscivorus,,"S, W"
+CURCON,Sterpazzola di Sardegna,Curruca conspicillata,,B
+FRIMON,Peppola,Fringilla montifringilla,,W
+GARGLA,Ghiandaia,Garrulus glandarius,,"S, B"
+COLLIV,Piccione selvatico,Columba livia,,S
+PTYRUP,Rondine montana,Ptyonoprogne rupestris,,M

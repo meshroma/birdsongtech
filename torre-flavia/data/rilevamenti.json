@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-06 17:25:03",
+ "aggiornato": "2026-12-06 18:33:27",
  "stazione": {
   "lat": 41.9597,
   "lon": 12.05215
@@ -2764,6 +2764,246 @@
     "licenza": "CC BY 2.0",
     "url_licenza": "https://creativecommons.org/licenses/by/2.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Pygmy_Cormorant_(19511279462).jpg"
+   }
+  },
+  "accipiter gentilis": {
+   "codice": "ACCGEN",
+   "nome": "Astore",
+   "presenza": "",
+   "foto": "../assets/specie/ACCGEN.jpg",
+   "credito": {
+    "autore": "Norbert Kenntner, Berlin",
+    "licenza": "CC BY-SA 3.0",
+    "url_licenza": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Northern_Goshawk_ad_M2.jpg"
+   }
+  },
+  "strix aluco": {
+   "codice": "STRALU",
+   "nome": "Allocco",
+   "presenza": "",
+   "foto": "../assets/specie/STRALU.jpg",
+   "credito": {
+    "autore": "Martin Mecnarowski (http://www.photomecan.eu/)",
+    "licenza": "CC BY-SA 3.0",
+    "url_licenza": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Strix_aluco_3_(Martin_Mecnarowski).jpg"
+   }
+  },
+  "tyto alba": {
+   "codice": "TYTALB",
+   "nome": "Barbagianni",
+   "presenza": "",
+   "foto": "../assets/specie/TYTALB.jpg",
+   "credito": {
+    "autore": "caroline legg",
+    "licenza": "CC BY 2.0",
+    "url_licenza": "https://creativecommons.org/licenses/by/2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Barn_Owl_-_Tyto_alba_(53521785522).jpg"
+   }
+  },
+  "ciconia nigra": {
+   "codice": "CICNIG",
+   "nome": "Cicogna nera",
+   "presenza": "",
+   "foto": "../assets/specie/CICNIG.jpg",
+   "credito": {
+    "autore": "Chris Eason",
+    "licenza": "CC BY 2.0",
+    "url_licenza": "https://creativecommons.org/licenses/by/2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Ciconia_nigra_-Kruger_National_Park-8.jpg"
+   }
+  },
+  "melanocorypha calandra": {
+   "codice": "MELCAL",
+   "nome": "Calandra",
+   "presenza": "",
+   "foto": "../assets/specie/MELCAL.jpg",
+   "credito": {
+    "autore": "Dûrzan cîrano",
+    "licenza": "CC BY-SA 3.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Bere%C5%9Fe.jpg"
+   }
+  },
+  "coturnix coturnix": {
+   "codice": "COTCOT",
+   "nome": "Quaglia",
+   "presenza": "",
+   "foto": "../assets/specie/COTCOT.jpg",
+   "credito": {
+    "autore": "Raniero Massoli Novelli",
+    "licenza": "CC BY 2.0",
+    "url_licenza": "https://creativecommons.org/licenses/by/2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Quaglia.jpg"
+   }
+  },
+  "phasianus colchicus": {
+   "codice": "PHACOL",
+   "nome": "Fagiano comune",
+   "presenza": "",
+   "foto": "../assets/specie/PHACOL.jpg",
+   "credito": {
+    "autore": "autore sconosciuto",
+    "licenza": "CC BY-SA 3.0",
+    "url_licenza": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Phasianus_colchicus_2_tom_(Lukasz_Lukasik).jpg"
+   }
+  },
+  "emberiza melanocephala": {
+   "codice": "EMBMEL",
+   "nome": "Zigolo capinero",
+   "presenza": "",
+   "foto": "../assets/specie/EMBMEL.jpg",
+   "credito": {
+    "autore": "autore sconosciuto",
+    "licenza": "Public domain",
+    "url_licenza": "",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Black-headed_Bunting.jpg"
+   }
+  },
+  "dendrocopos major": {
+   "codice": "DENMAJ",
+   "nome": "Picchio rosso maggiore",
+   "presenza": "",
+   "foto": "../assets/specie/DENMAJ.jpg",
+   "credito": {
+    "autore": "Usitea",
+    "licenza": "CC BY-SA 3.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Grote_bonte_specht.JPG"
+   }
+  },
+  "dryobates minor": {
+   "codice": "DRYMIN",
+   "nome": "Picchio rosso minore",
+   "presenza": "",
+   "foto": "../assets/specie/DRYMIN.jpg",
+   "credito": {
+    "autore": "Nikola Veljković",
+    "licenza": "CC BY-SA 4.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Mali_detli%C4%87,_mu%C5%BEjak_(Dryobates_minor)_Lesser_Spotted_Woodpecker,_male.jpg"
+   }
+  },
+  "sitta europaea": {
+   "codice": "SITEUR",
+   "nome": "Picchio muratore",
+   "presenza": "",
+   "foto": "../assets/specie/SITEUR.jpg",
+   "credito": {
+    "autore": "Chme82",
+    "licenza": "CC BY-SA 4.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Kleiber_(Sitta_europaea_caesia)_Val_Roseg.jpg"
+   }
+  },
+  "oriolus oriolus": {
+   "codice": "ORIORI",
+   "nome": "Rigogolo",
+   "presenza": "",
+   "foto": "../assets/specie/ORIORI.jpg",
+   "credito": {
+    "autore": "Kookaburra 81",
+    "licenza": "CC BY-SA 4.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Oriolus_oriolus_-_Tarn.jpg"
+   }
+  },
+  "periparus ater": {
+   "codice": "PERATE",
+   "nome": "Cincia mora",
+   "presenza": "",
+   "foto": "../assets/specie/PERATE.jpg",
+   "credito": {
+    "autore": "Pierluigivinci",
+    "licenza": "CC BY-SA 4.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Cincia_mora_wiki.jpg"
+   }
+  },
+  "turdus iliacus": {
+   "codice": "TURILI",
+   "nome": "Tordo sassello",
+   "presenza": "",
+   "foto": "../assets/specie/TURILI.jpg",
+   "credito": {
+    "autore": "Andreas Trepte",
+    "licenza": "CC BY-SA 2.5",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/2.5",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Redwing_Turdus_iliacus.jpg"
+   }
+  },
+  "turdus viscivorus": {
+   "codice": "TURVIS",
+   "nome": "Tordela",
+   "presenza": "",
+   "foto": "../assets/specie/TURVIS.jpg",
+   "credito": {
+    "autore": "Griha Hasanov",
+    "licenza": "CC BY 4.0",
+    "url_licenza": "https://creativecommons.org/licenses/by/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Turdus_viscivorus_-_Griha_Hasanov_-_Kazakhstan_(cropped).jpeg"
+   }
+  },
+  "curruca conspicillata": {
+   "codice": "CURCON",
+   "nome": "Sterpazzola di Sardegna",
+   "presenza": "",
+   "foto": "../assets/specie/CURCON.jpg",
+   "credito": {
+    "autore": "El Golli Mohamed",
+    "licenza": "CC BY-SA 4.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Fauvette_%C3%A0_lunettes_Aqueduc_de_Zaghouan.jpg"
+   }
+  },
+  "fringilla montifringilla": {
+   "codice": "FRIMON",
+   "nome": "Peppola",
+   "presenza": "",
+   "foto": "../assets/specie/FRIMON.jpg",
+   "credito": {
+    "autore": "Alpsdake",
+    "licenza": "CC BY-SA 3.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Fringilla_montifringilla_male.JPG"
+   }
+  },
+  "garrulus glandarius": {
+   "codice": "GARGLA",
+   "nome": "Ghiandaia",
+   "presenza": "",
+   "foto": "../assets/specie/GARGLA.jpg",
+   "credito": {
+    "autore": "Francesco Veronesi from Italy",
+    "licenza": "CC BY-SA 2.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Eurasian_Jay_-_Aosta_Valley_-_Italy_(13984864076).jpg"
+   }
+  },
+  "columba livia": {
+   "codice": "COLLIV",
+   "nome": "Piccione selvatico",
+   "presenza": "",
+   "foto": "../assets/specie/COLLIV.jpg",
+   "credito": {
+    "autore": "Birds of Gilgit-Baltistan from Aliabad, Hunza, Pakistan",
+    "licenza": "CC BY-SA 2.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Wild_rock_dove_at_Raikot,_Diamer,_Gilgit-Baltistan,_Pakistan.png"
+   }
+  },
+  "ptyonoprogne rupestris": {
+   "codice": "PTYRUP",
+   "nome": "Rondine montana",
+   "presenza": "",
+   "foto": "../assets/specie/PTYRUP.jpg",
+   "credito": {
+    "autore": "Imran Shah from Islamabad, Pakistan",
+    "licenza": "CC BY-SA 2.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Eurasian_Crag_Martin_(Ptyonoprogne_rupestris)_(50309066668)_(cropped).jpg"
    }
   }
  },

@@ -1,1 +1,1 @@
-window.BIRDSONG_STAT = {"aggiornato":"2026-12-06 17:25:03","soglia":0.8,"giorni":{"2026-12-03":{"canti":1,"t_min":null,"t_med":null,"t_max":null,"u_min":null,"u_med":null,"u_max":null,"p_med":null,"r_med":null,"b_min":null,"b_max":null,"b_ult":null,"ascolto_min":null,"canti_ora":null}}};
+window.BIRDSONG_STAT = {"aggiornato":"2026-12-06 18:33:27","soglia":0.8,"giorni":{"2026-12-03":{"canti":1,"t_min":null,"t_med":null,"t_max":null,"u_min":null,"u_med":null,"u_max":null,"p_med":null,"r_med":null,"b_min":null,"b_max":null,"b_ult":null,"ascolto_min":null,"canti_ora":null}}};

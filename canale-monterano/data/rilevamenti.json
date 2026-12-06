@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-06 17:25:03",
+ "aggiornato": "2026-12-06 18:33:27",
  "stazione": {
   "lat": 42.1341,
   "lon": 12.07574
@@ -69,7 +69,7 @@
   "actitis hypoleucos": {
    "codice": "ACTHYP",
    "nome": "Piro piro piccolo",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/ACTHYP.jpg",
    "credito": {
     "autore": "Marek Szczepanek",
@@ -81,7 +81,7 @@
   "aegithalos caudatus": {
    "codice": "AEGCAU",
    "nome": "Codibugnolo",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/AEGCAU.jpg",
    "credito": {
     "autore": "Alexis Lours",
@@ -93,7 +93,7 @@
   "alauda arvensis": {
    "codice": "ALAARV",
    "nome": "Allodola",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante, svernante",
    "foto": "../assets/specie/ALAARV.jpg",
    "credito": {
     "autore": "Daniel Pettersson",
@@ -105,7 +105,7 @@
   "alcedo atthis": {
    "codice": "ALCATT",
    "nome": "Martin pescatore",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/ALCATT.jpg",
    "credito": {
     "autore": "Shantanu Kuveskar",
@@ -129,7 +129,7 @@
   "anas platyrhynchos": {
    "codice": "ANAPLA",
    "nome": "Germano reale",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante, svernante",
    "foto": "../assets/specie/ANAPLA.jpg",
    "credito": {
     "autore": "This picture was realized by Richard Bartz by using a Canon EF 70-300mm f/4-5.6 IS USM Lens",
@@ -141,7 +141,7 @@
   "anthus pratensis": {
    "codice": "ANTPRA",
    "nome": "Pispola",
-   "presenza": "",
+   "presenza": "svernante, di passo",
    "foto": "../assets/specie/ANTPRA.jpg",
    "credito": {
     "autore": "Charles J. Sharp",
@@ -165,7 +165,7 @@
   "apus apus": {
    "codice": "APUAPU",
    "nome": "Rondone comune",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/APUAPU.jpg",
    "credito": {
     "autore": "pau.artigas",
@@ -189,7 +189,7 @@
   "ardea cinerea": {
    "codice": "ARDCIN",
    "nome": "Airone cenerino",
-   "presenza": "",
+   "presenza": "sedentaria, svernante, di passo",
    "foto": "../assets/specie/ARDCIN.jpg",
    "credito": {
     "autore": "Giacomo Cimino (foto.giacomocimino.workers.dev · @giacomociminoph)",
@@ -237,7 +237,7 @@
   "athene noctua": {
    "codice": "ATHNOC",
    "nome": "Civetta",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/ATHNOC.jpg",
    "credito": {
     "autore": "Arturo Nikolai from Galicia, Spain",
@@ -285,7 +285,7 @@
   "bubulcus ibis": {
    "codice": "BUBIBI",
    "nome": "Airone guardabuoi",
-   "presenza": "",
+   "presenza": "sedentaria",
    "foto": "../assets/specie/BUBIBI.jpg",
    "credito": {
     "autore": "Dario Sanches from São Paulo, Brasil",
@@ -297,7 +297,7 @@
   "buteo buteo": {
    "codice": "BUTBUT",
    "nome": "Poiana",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/BUTBUT.jpg",
    "credito": {
     "autore": "Marek Szczepanek",
@@ -381,7 +381,7 @@
   "carduelis carduelis": {
    "codice": "CARCAR",
    "nome": "Cardellino",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/CARCAR.jpg",
    "credito": {
     "autore": "MPF",
@@ -393,7 +393,7 @@
   "cettia cetti": {
    "codice": "CETCET",
    "nome": "Usignolo di fiume",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/CETCET.jpg",
    "credito": {
     "autore": "Mark S Jobling",
@@ -441,7 +441,7 @@
   "chloris chloris": {
    "codice": "CHLCHL",
    "nome": "Verdone",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/CHLCHL.jpg",
    "credito": {
     "autore": "Charles J. Sharp",
@@ -453,7 +453,7 @@
   "circus aeruginosus": {
    "codice": "CIRAER",
    "nome": "Falco di palude",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/CIRAER.jpg",
    "credito": {
     "autore": "Michele Lamberti",
@@ -465,7 +465,7 @@
   "cisticola juncidis": {
    "codice": "CISJUN",
    "nome": "Beccamoschino",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/CISJUN.jpg",
    "credito": {
     "autore": "Graziano Cannoletta",
@@ -477,7 +477,7 @@
   "corvus corone": {
    "codice": "CORCOR",
    "nome": "Cornacchia grigia",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/CORCOR.jpg",
    "credito": {
     "autore": "dierat-stock",
@@ -489,7 +489,7 @@
   "corvus monedula": {
    "codice": "CORMON",
    "nome": "Taccola",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/CORMON.jpg",
    "credito": {
     "autore": "Dion Art",
@@ -501,7 +501,7 @@
   "cyanistes caeruleus": {
    "codice": "CYACAE",
    "nome": "Cinciarella",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/CYACAE.jpg",
    "credito": {
     "autore": "Dion Art",
@@ -525,7 +525,7 @@
   "delichon urbicum": {
    "codice": "DELURB",
    "nome": "Balestruccio",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/DELURB.jpg",
    "credito": {
     "autore": "christoph_moning",
@@ -537,7 +537,7 @@
   "egretta garzetta": {
    "codice": "EGRGAR",
    "nome": "Garzetta",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/EGRGAR.jpg",
    "credito": {
     "autore": "Andreas Trepte",
@@ -549,7 +549,7 @@
   "emberiza calandra": {
    "codice": "EMBCAL",
    "nome": "Strillozzo",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/EMBCAL.jpg",
    "credito": {
     "autore": "Luiz Lapa from Oeiras, Portugal",
@@ -573,7 +573,7 @@
   "erithacus rubecula": {
    "codice": "ERIRUB",
    "nome": "Pettirosso",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante, svernante",
    "foto": "../assets/specie/ERIRUB.jpg",
    "credito": {
     "autore": "Rory from Glasgow, United Kingdom",
@@ -585,7 +585,7 @@
   "falco peregrinus": {
    "codice": "FALPER",
    "nome": "Falco pellegrino",
-   "presenza": "",
+   "presenza": "sedentaria, di passo",
    "foto": "../assets/specie/FALPER.jpg",
    "credito": {
     "autore": "Carlos Delgado",
@@ -597,7 +597,7 @@
   "falco tinnunculus": {
    "codice": "FALTIN",
    "nome": "Gheppio",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/FALTIN.jpg",
    "credito": {
     "autore": "Andreas Trepte",
@@ -609,7 +609,7 @@
   "fringilla coelebs": {
    "codice": "FRICOE",
    "nome": "Fringuello",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante, svernante",
    "foto": "../assets/specie/FRICOE.jpg",
    "credito": {
     "autore": "MichaelMaggs – Edited (sharpened, down-sampled, contrast corrected, noise removed) by: Arad",
@@ -633,7 +633,7 @@
   "gallinula chloropus": {
    "codice": "GALCHL",
    "nome": "Gallinella d'acqua",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/GALCHL.jpg",
    "credito": {
     "autore": "Alexis Lours",
@@ -645,7 +645,7 @@
   "galerida cristata": {
    "codice": "GALCRI",
    "nome": "Cappellaccia",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/GALCRI.jpg",
    "credito": {
     "autore": "El Golli Mohamed",
@@ -693,7 +693,7 @@
   "hirundo rustica": {
    "codice": "HIRRUS",
    "nome": "Rondine",
-   "presenza": "",
+   "presenza": "nidificante",
    "foto": "../assets/specie/HIRRUS.jpg",
    "credito": {
     "autore": "Dion Art",
@@ -717,7 +717,7 @@
   "jynx torquilla": {
    "codice": "JYNTOR",
    "nome": "Torcicollo",
-   "presenza": "",
+   "presenza": "nidificante, svernante, di passo",
    "foto": "../assets/specie/JYNTOR.jpg",
    "credito": {
     "autore": "Pierre Dalous Camera location43° 15′ 38.8″ N, 1° 39′ 44.7″ E View this and other nearby images on: OpenStreetMap 43.2607",
@@ -777,7 +777,7 @@
   "linaria cannabina": {
    "codice": "LINCAN",
    "nome": "Fanello",
-   "presenza": "",
+   "presenza": "nidificante, svernante, di passo",
    "foto": "../assets/specie/LINCAN.jpg",
    "credito": {
     "autore": "Joe Pell",
@@ -789,7 +789,7 @@
   "luscinia megarhynchos": {
    "codice": "LUSMEG",
    "nome": "Usignolo",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/LUSMEG.jpg",
    "credito": {
     "autore": "insecta62",
@@ -825,7 +825,7 @@
   "merops apiaster": {
    "codice": "MERAPI",
    "nome": "Gruccione",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/MERAPI.jpg",
    "credito": {
     "autore": "Pacomartinezfoto",
@@ -837,7 +837,7 @@
   "milvus migrans": {
    "codice": "MILMIG",
    "nome": "Nibbio bruno",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/MILMIG.jpg",
    "credito": {
     "autore": "Tisha Mukherjee",
@@ -849,7 +849,7 @@
   "milvus milvus": {
    "codice": "MILMIL",
    "nome": "Nibbio reale",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante, svernante",
    "foto": "../assets/specie/MILMIL.jpg",
    "credito": {
     "autore": "Tony Hisgett from Birmingham, UK",
@@ -873,7 +873,7 @@
   "motacilla alba": {
    "codice": "MOTALB",
    "nome": "Ballerina bianca",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/MOTALB.jpg",
    "credito": {
     "autore": "Andreas Trepte",
@@ -885,7 +885,7 @@
   "motacilla cinerea": {
    "codice": "MOTCIN",
    "nome": "Ballerina gialla",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/MOTCIN.jpg",
    "credito": {
     "autore": "User:Kclama",
@@ -933,7 +933,7 @@
   "oenanthe oenanthe": {
    "codice": "OENOEN",
    "nome": "Culbianco",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/OENOEN.jpg",
    "credito": {
     "autore": "Andreas Trepte",
@@ -945,7 +945,7 @@
   "parus major": {
    "codice": "PARMAJ",
    "nome": "Cinciallegra",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/PARMAJ.jpg",
    "credito": {
     "autore": "Youatt",
@@ -957,7 +957,7 @@
   "passer italiae": {
    "codice": "PASITA",
    "nome": "Passera d'Italia",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/PASITA.jpg",
    "credito": {
     "autore": "Claudio Gennari from Roma, Italia",
@@ -969,7 +969,7 @@
   "passer montanus": {
    "codice": "PASMON",
    "nome": "Passera mattugia",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/PASMON.jpg",
    "credito": {
     "autore": "Laitche",
@@ -993,7 +993,7 @@
   "phoenicurus ochruros": {
    "codice": "PHOOCH",
    "nome": "Codirosso spazzacamino",
-   "presenza": "",
+   "presenza": "nidificante, svernante, di passo",
    "foto": "../assets/specie/PHOOCH.jpg",
    "credito": {
     "autore": "El Golli Mohamed",
@@ -1005,7 +1005,7 @@
   "phoenicurus phoenicurus": {
    "codice": "PHOPHO",
    "nome": "Codirosso comune",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/PHOPHO.jpg",
    "credito": {
     "autore": "Thomas Kraft (ThKraft)",
@@ -1017,7 +1017,7 @@
   "phylloscopus collybita": {
    "codice": "PHYCOL",
    "nome": "Luì piccolo",
-   "presenza": "",
+   "presenza": "nidificante, svernante",
    "foto": "../assets/specie/PHYCOL.jpg",
    "credito": {
     "autore": "autore sconosciuto",
@@ -1041,7 +1041,7 @@
   "pica pica": {
    "codice": "PICPIC",
    "nome": "Gazza",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/PICPIC.jpg",
    "credito": {
     "autore": "Dion Art",
@@ -1089,7 +1089,7 @@
   "prunella modularis": {
    "codice": "PRUMOD",
    "nome": "Passera scopaiola",
-   "presenza": "",
+   "presenza": "svernante, di passo",
    "foto": "../assets/specie/PRUMOD.jpg",
    "credito": {
     "autore": "Karsten",
@@ -1137,7 +1137,7 @@
   "riparia riparia": {
    "codice": "RIPRIP",
    "nome": "Topino",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/RIPRIP.jpg",
    "credito": {
     "autore": "Andy Morffew from Itchen Abbas, Hampshire, UK",
@@ -1149,7 +1149,7 @@
   "saxicola rubetra": {
    "codice": "SAXRUB",
    "nome": "Stiaccino",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/SAXRUB.jpg",
    "credito": {
     "autore": "El Golli Mohamed",
@@ -1161,7 +1161,7 @@
   "saxicola torquatus": {
    "codice": "SAXTOR",
    "nome": "Saltimpalo",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/SAXTOR.jpg",
    "credito": {
     "autore": "Derek Keats from South Africa",
@@ -1173,7 +1173,7 @@
   "serinus serinus": {
    "codice": "SERSER",
    "nome": "Verzellino",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/SERSER.jpg",
    "credito": {
     "autore": "Martin Mecnarowski (http://www.photomecan.eu/)",
@@ -1209,7 +1209,7 @@
   "streptopelia decaocto": {
    "codice": "STRDEC",
    "nome": "Tortora dal collare",
-   "presenza": "",
+   "presenza": "sedentaria",
    "foto": "../assets/specie/STRDEC.jpg",
    "credito": {
     "autore": "Rovdyr",
@@ -1221,7 +1221,7 @@
   "streptopelia turtur": {
    "codice": "STRTUR",
    "nome": "Tortora selvatica",
-   "presenza": "",
+   "presenza": "nidificante",
    "foto": "../assets/specie/STRTUR.jpg",
    "credito": {
     "autore": "Yuvalr",
@@ -1233,7 +1233,7 @@
   "sturnus vulgaris": {
    "codice": "STUVUL",
    "nome": "Storno",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante, svernante",
    "foto": "../assets/specie/STUVUL.jpg",
    "credito": {
     "autore": "Mickey005",
@@ -1245,7 +1245,7 @@
   "sylvia atricapilla": {
    "codice": "SYLATR",
    "nome": "Capinera",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/SYLATR.jpg",
    "credito": {
     "autore": "spacebirdy(also known as geimfyglið (:> )=| made with Sternenlaus-spirit)",
@@ -1257,7 +1257,7 @@
   "sylvia cantillans": {
    "codice": "SYLCAN",
    "nome": "Sterpazzolina",
-   "presenza": "",
+   "presenza": "nidificante",
    "foto": "../assets/specie/SYLCAN.jpg",
    "credito": {
     "autore": "https://www.flickr.com/photos/micksway/with/10418026923/",
@@ -1269,7 +1269,7 @@
   "sylvia melanocephala": {
    "codice": "SYLMEL",
    "nome": "Occhiocotto",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/SYLMEL.jpg",
    "credito": {
     "autore": "Andreas Trepte",
@@ -1365,7 +1365,7 @@
   "troglodytes troglodytes": {
    "codice": "TROTRO",
    "nome": "Scricciolo",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/TROTRO.jpg",
    "credito": {
     "autore": "Alexis Lours",
@@ -1377,7 +1377,7 @@
   "turdus merula": {
    "codice": "TURMER",
    "nome": "Merlo",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/TURMER.jpg",
    "credito": {
     "autore": "JJ Harrison (https://www.jjharrison.com.au/)",
@@ -1389,7 +1389,7 @@
   "turdus philomelos": {
    "codice": "TURPHI",
    "nome": "Tordo bottaccio",
-   "presenza": "",
+   "presenza": "svernante, di passo",
    "foto": "../assets/specie/TURPHI.jpg",
    "credito": {
     "autore": "Dion Art",
@@ -1401,7 +1401,7 @@
   "upupa epops": {
    "codice": "UPUEPO",
    "nome": "Upupa",
-   "presenza": "",
+   "presenza": "nidificante",
    "foto": "../assets/specie/UPUEPO.jpg",
    "credito": {
     "autore": "Tisha Mukherjee",
@@ -1569,7 +1569,7 @@
   "columba palumbus": {
    "codice": "COLPAL",
    "nome": "Colombaccio",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante, di passo",
    "foto": "../assets/specie/COLPAL.jpg",
    "credito": {
     "autore": "Marek Szczepanek",
@@ -1581,7 +1581,7 @@
   "caprimulgus europaeus": {
    "codice": "CAPEUR",
    "nome": "Succiacapre",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/CAPEUR.jpg",
    "credito": {
     "autore": "Dûrzan cîrano",
@@ -1593,7 +1593,7 @@
   "apus melba": {
    "codice": "APUMEL",
    "nome": "Rondone maggiore",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/APUMEL.jpg",
    "credito": {
     "autore": "Afsarnayakkan",
@@ -1605,7 +1605,7 @@
   "apus pallidus": {
    "codice": "APUPAL",
    "nome": "Rondone pallido",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/APUPAL.jpg",
    "credito": {
     "autore": "Bogbumper",
@@ -1617,7 +1617,7 @@
   "cuculus canorus": {
    "codice": "CUCCAN",
    "nome": "Cuculo",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/CUCCAN.jpg",
    "credito": {
     "autore": "GabrielBuissart",
@@ -1629,7 +1629,7 @@
   "clamator glandarius": {
    "codice": "CLAGLA",
    "nome": "Cuculo dal ciuffo",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/CLAGLA.jpg",
    "credito": {
     "autore": "Luiz Lapa from Oeiras, Portugal",
@@ -1737,7 +1737,7 @@
   "burhinus oedicnemus": {
    "codice": "BUROED",
    "nome": "Occhione",
-   "presenza": "",
+   "presenza": "nidificante, svernante, di passo",
    "foto": "../assets/specie/BUROED.jpg",
    "credito": {
     "autore": "Artemy Voikhansky",
@@ -2073,7 +2073,7 @@
   "otus scops": {
    "codice": "OTUSCO",
    "nome": "Arbagianni",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/OTUSCO.jpg",
    "credito": {
     "autore": "Miloš Popović",
@@ -2085,7 +2085,7 @@
   "asio otus": {
    "codice": "ASIOTU",
    "nome": "Gufo comune",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante, svernante",
    "foto": "../assets/specie/ASIOTU.jpg",
    "credito": {
     "autore": "Mykola Swarnyk",
@@ -2109,7 +2109,7 @@
   "pernis apivorus": {
    "codice": "PERAPI",
    "nome": "Falco pecchiaiolo",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/PERAPI.jpg",
    "credito": {
     "autore": "Andreas Trepte",
@@ -2121,7 +2121,7 @@
   "circaetus gallicus": {
    "codice": "CIRGAL",
    "nome": "Biancone",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/CIRGAL.jpg",
    "credito": {
     "autore": "Hari K Patibanda",
@@ -2145,7 +2145,7 @@
   "circus cyaneus": {
    "codice": "CIRCYA",
    "nome": "Albanella reale",
-   "presenza": "",
+   "presenza": "svernante, di passo",
    "foto": "../assets/specie/CIRCYA.jpg",
    "credito": {
     "autore": "autore sconosciuto",
@@ -2157,7 +2157,7 @@
   "circus pygargus": {
    "codice": "CIRPYG",
    "nome": "Albanella minore",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/CIRPYG.jpg",
    "credito": {
     "autore": "Donald Macauley",
@@ -2169,7 +2169,7 @@
   "accipiter nisus": {
    "codice": "ACCNIS",
    "nome": "Sparviere",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/ACCNIS.jpg",
    "credito": {
     "autore": "Charles J. Sharp",
@@ -2181,7 +2181,7 @@
   "picus viridis": {
    "codice": "PICVIR",
    "nome": "Picchio verde",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/PICVIR.jpg",
    "credito": {
     "autore": "Charles J. Sharp",
@@ -2217,7 +2217,7 @@
   "falco subbuteo": {
    "codice": "FALSUB",
    "nome": "Lodolaio",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/FALSUB.jpg",
    "credito": {
     "autore": "Shantanu Kuveskar",
@@ -2253,7 +2253,7 @@
   "lanius collurio": {
    "codice": "LANCOL",
    "nome": "Averla piccola",
-   "presenza": "",
+   "presenza": "nidificante",
    "foto": "../assets/specie/LANCOL.jpg",
    "credito": {
     "autore": "Бусел В.А.",
@@ -2265,7 +2265,7 @@
   "lanius minor": {
    "codice": "LANMIN",
    "nome": "Averla cenerina",
-   "presenza": "",
+   "presenza": "nidificante",
    "foto": "../assets/specie/LANMIN.jpg",
    "credito": {
     "autore": "Dûrzan cîrano",
@@ -2289,7 +2289,7 @@
   "lanius senator": {
    "codice": "LANSEN",
    "nome": "Averla capirossa",
-   "presenza": "",
+   "presenza": "nidificante",
    "foto": "../assets/specie/LANSEN.jpg",
    "credito": {
     "autore": "avocat",
@@ -2301,7 +2301,7 @@
   "calandrella brachydactyla": {
    "codice": "CALBRA",
    "nome": "Calandrella",
-   "presenza": "",
+   "presenza": "nidificante",
    "foto": "../assets/specie/CALBRA.jpg",
    "credito": {
     "autore": "Tisha Mukherjee",
@@ -2313,7 +2313,7 @@
   "lullula arborea": {
    "codice": "LULARB",
    "nome": "Tottavilla",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/LULARB.jpg",
    "credito": {
     "autore": "Ján Svetlík",
@@ -2409,7 +2409,7 @@
   "phylloscopus sibilatrix": {
    "codice": "PHYSIB",
    "nome": "Luì verde",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/PHYSIB.jpg",
    "credito": {
     "autore": "Andrey Gulivanov",
@@ -2421,7 +2421,7 @@
   "phylloscopus trochilus": {
    "codice": "PHYTRO",
    "nome": "Luì grosso",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/PHYTRO.jpg",
    "credito": {
     "autore": "Aviceda",
@@ -2469,7 +2469,7 @@
   "curruca communis": {
    "codice": "CURCOM",
    "nome": "Sterpazzola",
-   "presenza": "",
+   "presenza": "nidificante",
    "foto": "../assets/specie/CURCOM.jpg",
    "credito": {
     "autore": "Alexis Lours",
@@ -2481,7 +2481,7 @@
   "curruca undata": {
    "codice": "CURUND",
    "nome": "Magnanina",
-   "presenza": "",
+   "presenza": "sedentaria",
    "foto": "../assets/specie/CURUND.jpg",
    "credito": {
     "autore": "El Golli Mohamed",
@@ -2493,7 +2493,7 @@
   "certhia brachydactyla": {
    "codice": "CERBRA",
    "nome": "Rampichino",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/CERBRA.jpg",
    "credito": {
     "autore": "derivative work: Jimfbleak (talk) Short-toed_Treecreeper_(Certhia_brachydactyla).jpg: א (Aleph)",
@@ -2505,7 +2505,7 @@
   "muscicapa striata": {
    "codice": "MUSSTR",
    "nome": "Pigliamosche",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/MUSSTR.jpg",
    "credito": {
     "autore": "Бусел В.А.",
@@ -2517,7 +2517,7 @@
   "ficedula hypoleuca": {
    "codice": "FICHYP",
    "nome": "Balia nera",
-   "presenza": "",
+   "presenza": "di passo",
    "foto": "../assets/specie/FICHYP.jpg",
    "credito": {
     "autore": "Andrey Gulivanov",
@@ -2553,7 +2553,7 @@
   "oenanthe hispanica": {
    "codice": "OENHIS",
    "nome": "Monachella",
-   "presenza": "",
+   "presenza": "nidificante",
    "foto": "../assets/specie/OENHIS.jpg",
    "credito": {
     "autore": "Mark S Jobling",
@@ -2565,7 +2565,7 @@
   "regulus regulus": {
    "codice": "REGREG",
    "nome": "Regolo",
-   "presenza": "",
+   "presenza": "svernante",
    "foto": "../assets/specie/REGREG.jpg",
    "credito": {
     "autore": "Regulus_regulus_60North.jpg: Cj Hughson from Shetland derivative work: Bogbumper (talk)",
@@ -2577,7 +2577,7 @@
   "regulus ignicapilla": {
    "codice": "REGIGN",
    "nome": "Fiorrancino",
-   "presenza": "",
+   "presenza": "svernante",
    "foto": "../assets/specie/REGIGN.jpg",
    "credito": {
     "autore": "Francesco Veronesi from Italy",
@@ -2625,7 +2625,7 @@
   "anthus campestris": {
    "codice": "ANTCAM",
    "nome": "Calandro",
-   "presenza": "",
+   "presenza": "nidificante, di passo",
    "foto": "../assets/specie/ANTCAM.jpg",
    "credito": {
     "autore": "Dûrzan cîrano",
@@ -2649,7 +2649,7 @@
   "coccothraustes coccothraustes": {
    "codice": "COCCOC",
    "nome": "Frosone",
-   "presenza": "",
+   "presenza": "sedentaria, svernante",
    "foto": "../assets/specie/COCCOC.jpg",
    "credito": {
     "autore": "Marek Szczepanek",
@@ -2661,7 +2661,7 @@
   "spinus spinus": {
    "codice": "SPISPI",
    "nome": "Lucherino",
-   "presenza": "",
+   "presenza": "svernante, di passo",
    "foto": "../assets/specie/SPISPI.jpg",
    "credito": {
     "autore": "Martin Mecnarowski (http://www.photomecan.eu/)",
@@ -2697,7 +2697,7 @@
   "emberiza cirlus": {
    "codice": "EMBCIR",
    "nome": "Zigolo nero",
-   "presenza": "",
+   "presenza": "sedentaria, nidificante",
    "foto": "../assets/specie/EMBCIR.jpg",
    "credito": {
     "autore": "Cirl_bunting.jpg: Paco Gómez from Castellón, Spain derivative work: Bogbumper (talk)",
@@ -2709,7 +2709,7 @@
   "coracias garrulus": {
    "codice": "CORGAR",
    "nome": "Ghiandaia marina",
-   "presenza": "",
+   "presenza": "nidificante",
    "foto": "../assets/specie/CORGAR.jpg",
    "credito": {
     "autore": "Zeynel Cebeci",
@@ -2764,6 +2764,246 @@
     "licenza": "CC BY 2.0",
     "url_licenza": "https://creativecommons.org/licenses/by/2.0",
     "pagina": "https://commons.wikimedia.org/wiki/File:Pygmy_Cormorant_(19511279462).jpg"
+   }
+  },
+  "accipiter gentilis": {
+   "codice": "ACCGEN",
+   "nome": "Astore",
+   "presenza": "",
+   "foto": "../assets/specie/ACCGEN.jpg",
+   "credito": {
+    "autore": "Norbert Kenntner, Berlin",
+    "licenza": "CC BY-SA 3.0",
+    "url_licenza": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Northern_Goshawk_ad_M2.jpg"
+   }
+  },
+  "strix aluco": {
+   "codice": "STRALU",
+   "nome": "Allocco",
+   "presenza": "sedentaria, nidificante",
+   "foto": "../assets/specie/STRALU.jpg",
+   "credito": {
+    "autore": "Martin Mecnarowski (http://www.photomecan.eu/)",
+    "licenza": "CC BY-SA 3.0",
+    "url_licenza": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Strix_aluco_3_(Martin_Mecnarowski).jpg"
+   }
+  },
+  "tyto alba": {
+   "codice": "TYTALB",
+   "nome": "Barbagianni",
+   "presenza": "sedentaria, nidificante",
+   "foto": "../assets/specie/TYTALB.jpg",
+   "credito": {
+    "autore": "caroline legg",
+    "licenza": "CC BY 2.0",
+    "url_licenza": "https://creativecommons.org/licenses/by/2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Barn_Owl_-_Tyto_alba_(53521785522).jpg"
+   }
+  },
+  "ciconia nigra": {
+   "codice": "CICNIG",
+   "nome": "Cicogna nera",
+   "presenza": "di passo",
+   "foto": "../assets/specie/CICNIG.jpg",
+   "credito": {
+    "autore": "Chris Eason",
+    "licenza": "CC BY 2.0",
+    "url_licenza": "https://creativecommons.org/licenses/by/2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Ciconia_nigra_-Kruger_National_Park-8.jpg"
+   }
+  },
+  "melanocorypha calandra": {
+   "codice": "MELCAL",
+   "nome": "Calandra",
+   "presenza": "sedentaria, nidificante",
+   "foto": "../assets/specie/MELCAL.jpg",
+   "credito": {
+    "autore": "Dûrzan cîrano",
+    "licenza": "CC BY-SA 3.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Bere%C5%9Fe.jpg"
+   }
+  },
+  "coturnix coturnix": {
+   "codice": "COTCOT",
+   "nome": "Quaglia",
+   "presenza": "nidificante",
+   "foto": "../assets/specie/COTCOT.jpg",
+   "credito": {
+    "autore": "Raniero Massoli Novelli",
+    "licenza": "CC BY 2.0",
+    "url_licenza": "https://creativecommons.org/licenses/by/2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Quaglia.jpg"
+   }
+  },
+  "phasianus colchicus": {
+   "codice": "PHACOL",
+   "nome": "Fagiano comune",
+   "presenza": "sedentaria",
+   "foto": "../assets/specie/PHACOL.jpg",
+   "credito": {
+    "autore": "autore sconosciuto",
+    "licenza": "CC BY-SA 3.0",
+    "url_licenza": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Phasianus_colchicus_2_tom_(Lukasz_Lukasik).jpg"
+   }
+  },
+  "emberiza melanocephala": {
+   "codice": "EMBMEL",
+   "nome": "Zigolo capinero",
+   "presenza": "nidificante, di passo",
+   "foto": "../assets/specie/EMBMEL.jpg",
+   "credito": {
+    "autore": "autore sconosciuto",
+    "licenza": "Public domain",
+    "url_licenza": "",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Black-headed_Bunting.jpg"
+   }
+  },
+  "dendrocopos major": {
+   "codice": "DENMAJ",
+   "nome": "Picchio rosso maggiore",
+   "presenza": "sedentaria, nidificante",
+   "foto": "../assets/specie/DENMAJ.jpg",
+   "credito": {
+    "autore": "Usitea",
+    "licenza": "CC BY-SA 3.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Grote_bonte_specht.JPG"
+   }
+  },
+  "dryobates minor": {
+   "codice": "DRYMIN",
+   "nome": "Picchio rosso minore",
+   "presenza": "sedentaria, nidificante",
+   "foto": "../assets/specie/DRYMIN.jpg",
+   "credito": {
+    "autore": "Nikola Veljković",
+    "licenza": "CC BY-SA 4.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Mali_detli%C4%87,_mu%C5%BEjak_(Dryobates_minor)_Lesser_Spotted_Woodpecker,_male.jpg"
+   }
+  },
+  "sitta europaea": {
+   "codice": "SITEUR",
+   "nome": "Picchio muratore",
+   "presenza": "sedentaria, nidificante",
+   "foto": "../assets/specie/SITEUR.jpg",
+   "credito": {
+    "autore": "Chme82",
+    "licenza": "CC BY-SA 4.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Kleiber_(Sitta_europaea_caesia)_Val_Roseg.jpg"
+   }
+  },
+  "oriolus oriolus": {
+   "codice": "ORIORI",
+   "nome": "Rigogolo",
+   "presenza": "nidificante, di passo",
+   "foto": "../assets/specie/ORIORI.jpg",
+   "credito": {
+    "autore": "Kookaburra 81",
+    "licenza": "CC BY-SA 4.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Oriolus_oriolus_-_Tarn.jpg"
+   }
+  },
+  "periparus ater": {
+   "codice": "PERATE",
+   "nome": "Cincia mora",
+   "presenza": "svernante, di passo",
+   "foto": "../assets/specie/PERATE.jpg",
+   "credito": {
+    "autore": "Pierluigivinci",
+    "licenza": "CC BY-SA 4.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Cincia_mora_wiki.jpg"
+   }
+  },
+  "turdus iliacus": {
+   "codice": "TURILI",
+   "nome": "Tordo sassello",
+   "presenza": "svernante, di passo",
+   "foto": "../assets/specie/TURILI.jpg",
+   "credito": {
+    "autore": "Andreas Trepte",
+    "licenza": "CC BY-SA 2.5",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/2.5",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Redwing_Turdus_iliacus.jpg"
+   }
+  },
+  "turdus viscivorus": {
+   "codice": "TURVIS",
+   "nome": "Tordela",
+   "presenza": "sedentaria, svernante",
+   "foto": "../assets/specie/TURVIS.jpg",
+   "credito": {
+    "autore": "Griha Hasanov",
+    "licenza": "CC BY 4.0",
+    "url_licenza": "https://creativecommons.org/licenses/by/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Turdus_viscivorus_-_Griha_Hasanov_-_Kazakhstan_(cropped).jpeg"
+   }
+  },
+  "curruca conspicillata": {
+   "codice": "CURCON",
+   "nome": "Sterpazzola di Sardegna",
+   "presenza": "nidificante",
+   "foto": "../assets/specie/CURCON.jpg",
+   "credito": {
+    "autore": "El Golli Mohamed",
+    "licenza": "CC BY-SA 4.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Fauvette_%C3%A0_lunettes_Aqueduc_de_Zaghouan.jpg"
+   }
+  },
+  "fringilla montifringilla": {
+   "codice": "FRIMON",
+   "nome": "Peppola",
+   "presenza": "svernante",
+   "foto": "../assets/specie/FRIMON.jpg",
+   "credito": {
+    "autore": "Alpsdake",
+    "licenza": "CC BY-SA 3.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Fringilla_montifringilla_male.JPG"
+   }
+  },
+  "garrulus glandarius": {
+   "codice": "GARGLA",
+   "nome": "Ghiandaia",
+   "presenza": "sedentaria, nidificante",
+   "foto": "../assets/specie/GARGLA.jpg",
+   "credito": {
+    "autore": "Francesco Veronesi from Italy",
+    "licenza": "CC BY-SA 2.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Eurasian_Jay_-_Aosta_Valley_-_Italy_(13984864076).jpg"
+   }
+  },
+  "columba livia": {
+   "codice": "COLLIV",
+   "nome": "Piccione selvatico",
+   "presenza": "sedentaria",
+   "foto": "../assets/specie/COLLIV.jpg",
+   "credito": {
+    "autore": "Birds of Gilgit-Baltistan from Aliabad, Hunza, Pakistan",
+    "licenza": "CC BY-SA 2.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Wild_rock_dove_at_Raikot,_Diamer,_Gilgit-Baltistan,_Pakistan.png"
+   }
+  },
+  "ptyonoprogne rupestris": {
+   "codice": "PTYRUP",
+   "nome": "Rondine montana",
+   "presenza": "di passo",
+   "foto": "../assets/specie/PTYRUP.jpg",
+   "credito": {
+    "autore": "Imran Shah from Islamabad, Pakistan",
+    "licenza": "CC BY-SA 2.0",
+    "url_licenza": "https://creativecommons.org/licenses/by-sa/2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Eurasian_Crag_Martin_(Ptyonoprogne_rupestris)_(50309066668)_(cropped).jpg"
    }
   }
  },

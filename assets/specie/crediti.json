@@ -1,4 +1,11 @@
 {
+ "ACCGEN": {
+  "autore": "Norbert Kenntner, Berlin",
+  "file": "File:Northern Goshawk ad M2.jpg",
+  "licenza": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Northern_Goshawk_ad_M2.jpg",
+  "url_licenza": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
  "ACCNIS": {
   "autore": "Charles J. Sharp",
   "file": "File:Eurasian sparrowhawk (Accipiter nisus nisus) male.jpg",
@@ -454,6 +461,13 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Ciconia_ciconia.003_-_Zamora.jpg",
   "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "CICNIG": {
+  "autore": "Chris Eason",
+  "file": "File:Ciconia nigra -Kruger National Park-8.jpg",
+  "licenza": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Ciconia_nigra_-Kruger_National_Park-8.jpg",
+  "url_licenza": "https://creativecommons.org/licenses/by/2.0"
+ },
  "CIRAER": {
   "autore": "Michele Lamberti",
   "file": "File:Circus aeruginosus feeding 2013.jpg",
@@ -503,6 +517,13 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Coccothraustes_coccothraustes_1_(Marek_Szczepanek).jpg",
   "url_licenza": "http://creativecommons.org/licenses/by-sa/3.0/"
  },
+ "COLLIV": {
+  "autore": "Birds of Gilgit-Baltistan from Aliabad, Hunza, Pakistan",
+  "file": "File:Wild rock dove at Raikot, Diamer, Gilgit-Baltistan, Pakistan.png",
+  "licenza": "CC BY-SA 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Wild_rock_dove_at_Raikot,_Diamer,_Gilgit-Baltistan,_Pakistan.png",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
  "COLPAL": {
   "autore": "Marek Szczepanek",
   "file": "File:Columba palumbus 1 (Marek Szczepanek).jpg",
@@ -531,6 +552,13 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%B0%D0%BB%D0%BA%D0%B0_(Corvus_monedula),_%D0%A6%D0%B0%D1%80%D0%B8%D1%86%D1%8B%D0%BD%D0%BE.jpg",
   "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "COTCOT": {
+  "autore": "Raniero Massoli Novelli",
+  "file": "File:Quaglia.jpg",
+  "licenza": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Quaglia.jpg",
+  "url_licenza": "https://creativecommons.org/licenses/by/2.0"
+ },
  "CUCCAN": {
   "autore": "GabrielBuissart",
   "file": "File:Cuculus canorus2.jpg",
@@ -544,6 +572,13 @@
   "licenza": "CC BY 4.0",
   "pagina": "https://commons.wikimedia.org/wiki/File:Common_Whitethroat_2025_05_24_01.jpg",
   "url_licenza": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "CURCON": {
+  "autore": "El Golli Mohamed",
+  "file": "File:Fauvette à lunettes Aqueduc de Zaghouan.jpg",
+  "licenza": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Fauvette_%C3%A0_lunettes_Aqueduc_de_Zaghouan.jpg",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "CURCUR": {
   "autore": "Ekytza",
@@ -587,6 +622,20 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:House_Martin_by_christoph_moning.jpg",
   "url_licenza": "https://creativecommons.org/licenses/by/4.0"
  },
+ "DENMAJ": {
+  "autore": "Usitea",
+  "file": "File:Grote bonte specht.JPG",
+  "licenza": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Grote_bonte_specht.JPG",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "DRYMIN": {
+  "autore": "Nikola Veljković",
+  "file": "File:Mali detlić, mužjak (Dryobates minor) Lesser Spotted Woodpecker, male.jpg",
+  "licenza": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Mali_detli%C4%87,_mu%C5%BEjak_(Dryobates_minor)_Lesser_Spotted_Woodpecker,_male.jpg",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "EGRGAR": {
   "autore": "Andreas Trepte",
   "file": "File:Seidenreiher Little egret.jpg",
@@ -620,6 +669,13 @@
   "file": "File:Ortolan.jpg",
   "licenza": "Public domain",
   "pagina": "https://commons.wikimedia.org/wiki/File:Ortolan.jpg",
+  "url_licenza": ""
+ },
+ "EMBMEL": {
+  "autore": "autore sconosciuto",
+  "file": "File:Black-headed Bunting.jpg",
+  "licenza": "Public domain",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Black-headed_Bunting.jpg",
   "url_licenza": ""
  },
  "EMBSCH": {
@@ -706,6 +762,13 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Fringilla_coelebs_chaffinch_male_edit2.jpg",
   "url_licenza": "https://creativecommons.org/licenses/by-sa/2.5"
  },
+ "FRIMON": {
+  "autore": "Alpsdake",
+  "file": "File:Fringilla montifringilla male.JPG",
+  "licenza": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Fringilla_montifringilla_male.JPG",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
  "FULATR": {
   "autore": "Duhon",
   "file": "File:Fulica atra, Blässhuhn am Adenauer-Weiher.jpg",
@@ -732,6 +795,13 @@
   "file": "File:Common Snipe (Gallinago gallinago) (26144727151).jpg",
   "licenza": "CC BY-SA 2.0",
   "pagina": "https://commons.wikimedia.org/wiki/File:Common_Snipe_(Gallinago_gallinago)_(26144727151).jpg",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "GARGLA": {
+  "autore": "Francesco Veronesi from Italy",
+  "file": "File:Eurasian Jay - Aosta Valley - Italy (13984864076).jpg",
+  "licenza": "CC BY-SA 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Eurasian_Jay_-_Aosta_Valley_-_Italy_(13984864076).jpg",
   "url_licenza": "https://creativecommons.org/licenses/by-sa/2.0"
  },
  "GAVARC": {
@@ -972,6 +1042,13 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Anas_strepera_pair.jpg",
   "url_licenza": "https://creativecommons.org/licenses/by-sa/2.0"
  },
+ "MELCAL": {
+  "autore": "Dûrzan cîrano",
+  "file": "File:Bereşe.jpg",
+  "licenza": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Bere%C5%9Fe.jpg",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
  "MELFUS": {
   "autore": "John Gould",
   "file": "File:Melanitta fusca.jpg",
@@ -1119,6 +1196,13 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Steinschmaetzer_Northern_wheatear_male.jpg",
   "url_licenza": "https://creativecommons.org/licenses/by-sa/2.5"
  },
+ "ORIORI": {
+  "autore": "Kookaburra 81",
+  "file": "File:Oriolus oriolus - Tarn.jpg",
+  "licenza": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Oriolus_oriolus_-_Tarn.jpg",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "OTUSCO": {
   "autore": "Miloš Popović",
   "file": "File:O. scops in Niš.jpg",
@@ -1175,12 +1259,26 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Wespenbussard_European_honey_buzzard_Pernis_apivorus.jpg",
   "url_licenza": "https://creativecommons.org/licenses/by-sa/2.5"
  },
+ "PERATE": {
+  "autore": "Pierluigivinci",
+  "file": "File:Cincia mora wiki.jpg",
+  "licenza": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cincia_mora_wiki.jpg",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "PHACAR": {
   "autore": "JJ Harrison (https://www.jjharrison.com.au/)",
   "file": "File:Phalacrocorax carbo Vic.jpg",
   "licenza": "CC BY-SA 3.0",
   "pagina": "https://commons.wikimedia.org/wiki/File:Phalacrocorax_carbo_Vic.jpg",
   "url_licenza": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "PHACOL": {
+  "autore": "autore sconosciuto",
+  "file": "File:Phasianus colchicus 2 tom (Lukasz Lukasik).jpg",
+  "licenza": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Phasianus_colchicus_2_tom_(Lukasz_Lukasik).jpg",
+  "url_licenza": "http://creativecommons.org/licenses/by-sa/3.0/"
  },
  "PHOOCH": {
   "autore": "El Golli Mohamed",
@@ -1301,6 +1399,13 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Prunella_modularis.jpg",
   "url_licenza": "http://creativecommons.org/licenses/by-sa/3.0/"
  },
+ "PTYRUP": {
+  "autore": "Imran Shah from Islamabad, Pakistan",
+  "file": "File:Eurasian Crag Martin (Ptyonoprogne rupestris) (50309066668) (cropped).jpg",
+  "licenza": "CC BY-SA 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Eurasian_Crag_Martin_(Ptyonoprogne_rupestris)_(50309066668)_(cropped).jpg",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
  "PUFYEL": {
   "autore": "Emőke Dénes",
   "file": "File:Ma - Puffinus yelkouan.jpg",
@@ -1371,6 +1476,13 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Serinus_serinus_1_(Martin_Mecnarowski).jpg",
   "url_licenza": "http://creativecommons.org/licenses/by-sa/3.0/"
  },
+ "SITEUR": {
+  "autore": "Chme82",
+  "file": "File:Kleiber (Sitta europaea caesia) Val Roseg.jpg",
+  "licenza": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Kleiber_(Sitta_europaea_caesia)_Val_Roseg.jpg",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "SPACLY": {
   "autore": "Andreas Trepte",
   "file": "File:Northern Shoveler Anas clypeata.jpg",
@@ -1419,6 +1531,13 @@
   "licenza": "CC BY-SA 2.5",
   "pagina": "https://commons.wikimedia.org/wiki/File:Stercorarius_pomarinusPCCA20070623-3985B.jpg",
   "url_licenza": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
+ "STRALU": {
+  "autore": "Martin Mecnarowski (http://www.photomecan.eu/)",
+  "file": "File:Strix aluco 3 (Martin Mecnarowski).jpg",
+  "licenza": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Strix_aluco_3_(Martin_Mecnarowski).jpg",
+  "url_licenza": "http://creativecommons.org/licenses/by-sa/3.0/"
  },
  "STRDEC": {
   "autore": "Rovdyr",
@@ -1553,6 +1672,13 @@
   "pagina": "https://commons.wikimedia.org/wiki/File:Eurasian_wren_2023_12_31_02.jpg",
   "url_licenza": "https://creativecommons.org/licenses/by/4.0"
  },
+ "TURILI": {
+  "autore": "Andreas Trepte",
+  "file": "File:Redwing Turdus iliacus.jpg",
+  "licenza": "CC BY-SA 2.5",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Redwing_Turdus_iliacus.jpg",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
  "TURMER": {
   "autore": "JJ Harrison (https://www.jjharrison.com.au/)",
   "file": "File:Turdus merula Nesting.jpg",
@@ -1566,6 +1692,20 @@
   "licenza": "CC BY-SA 4.0",
   "pagina": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D0%B2%D1%87%D0%B8%D0%B9_%D0%B4%D1%80%D0%BE%D0%B7%D0%B4_%D0%BD%D0%B0_%D0%BF%D0%B5%D0%BD%D1%8C%D0%BA%D0%B5_(Turdus_philomelos),_%D0%91%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BB%D0%B5%D1%81.jpg",
   "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "TURVIS": {
+  "autore": "Griha Hasanov",
+  "file": "File:Turdus viscivorus - Griha Hasanov - Kazakhstan (cropped).jpeg",
+  "licenza": "CC BY 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Turdus_viscivorus_-_Griha_Hasanov_-_Kazakhstan_(cropped).jpeg",
+  "url_licenza": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "TYTALB": {
+  "autore": "caroline legg",
+  "file": "File:Barn Owl - Tyto alba (53521785522).jpg",
+  "licenza": "CC BY 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Barn_Owl_-_Tyto_alba_(53521785522).jpg",
+  "url_licenza": "https://creativecommons.org/licenses/by/2.0"
  },
  "UPUEPO": {
   "autore": "Tisha Mukherjee",
