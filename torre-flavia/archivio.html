@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Archivio dei canti · birdsongtech</title>
+<meta name="description" content="Cerca i canti di uccelli registrati nella Palude di Torre Flavia per specie, data e stazione.">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/sito.css">
+<style>
+  .intro{padding:48px 0 26px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px}
+  .intro h1{font-size:clamp(32px,4.2vw,48px)}
+  .intro p{margin:10px 0 0}
+
+  .filtri{display:grid;grid-template-columns:minmax(200px,1.4fr) repeat(2,minmax(140px,.9fr)) minmax(300px,1.9fr);gap:14px;align-items:end;
+    background:rgba(37,43,47,.9);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px 20px}
+  .campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .campo label{font-size:13px;font-weight:500;color:var(--piuma)}
+  .campo input,.campo select{font:inherit;font-size:15px;color:var(--testo);background:var(--grafite);border:1px solid var(--linea);
+    border-radius:10px;padding:10px 12px;width:100%;min-width:0;color-scheme:dark}
+  .campo input:focus,.campo select:focus{border-color:var(--arancio);outline:none;box-shadow:0 0 0 3px rgba(248,126,46,.25)}
+  .campo .etichetta{font-size:13px;font-weight:500;color:var(--piuma)}
+  .pallini{display:flex;flex-wrap:wrap;gap:6px 14px;min-height:42px;align-items:center;font-size:14px}
+  .pallini label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+  .pallini input{accent-color:var(--arancio);width:16px;height:16px;margin:0}
+  .riga-sotto{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;font-size:14px;color:var(--piuma)}
+  .spunta{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+  .spunta input{accent-color:var(--arancio);width:16px;height:16px}
+  #g-tutte{margin:2px 0 6px}
+  .g-azioni{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+  .btn[hidden]{display:none}
+  .azzera{background:none;border:none;color:var(--arancio-chiaro);font:inherit;cursor:pointer;padding:4px 0;text-decoration:underline}
+
+  .esiti{margin-top:26px}
+  .conteggio{font-size:15px;color:var(--piuma);margin:0 0 10px}
+  .conteggio b{color:var(--testo)}
+  .contenitore{background:rgba(28,33,36,.86);border:1px solid rgba(255,255,255,.07);border-radius:16px;overflow-x:auto}
+  .tabella th button{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+  .tabella th button:focus-visible{outline:2px solid var(--arancio);outline-offset:3px}
+  .tabella th[aria-sort] button::after{content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:4px;opacity:.35}
+  .tabella th[aria-sort="ascending"] button::after{border-top-color:transparent;border-bottom-color:var(--arancio);margin:0 0 4px;opacity:1}
+  .tabella th[aria-sort="descending"] button::after{border-top-color:var(--arancio);opacity:1}
+  .tabella td.quando{white-space:nowrap}
+  .tabella td.quando small{display:block;color:var(--piuma)}
+  .tabella td.meteo{color:var(--piuma);font-size:14px;white-space:nowrap}
+  .tabella td:last-child{text-align:right}
+  .nessuno{padding:40px 20px;text-align:center;color:var(--piuma)}
+  .nessuno p{margin:0 0 14px}
+
+
+  /* tabella scorrevole con intestazione fissa */
+  .contenitore{max-height:560px;overflow:auto}
+  .tabella thead th{position:sticky;top:0;z-index:1;background:#1f2528}
+
+  /* ---- grafico canti per specie ---- */
+  .grafico-specie{margin-top:34px;background:rgba(28,33,36,.86);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px 22px 18px}
+  .grafico-specie h2{font-size:22px;margin:0}
+  .grafico-specie .sotto-titolo{margin:4px 0 0;font-size:15px;color:var(--testo)}
+  .grafico-specie .sotto{margin:6px 0 0;font-size:14px;color:var(--piuma)}
+  .vista{display:flex;gap:8px;margin-top:14px}
+  .vista .btn[aria-pressed="true"]{border-color:var(--arancio);color:var(--arancio-chiaro)}
+  .verif{display:inline-block;margin-top:3px;font-size:11.5px;border-radius:999px;padding:0 7px;border:1px solid}
+  .verif.confermato{color:#7fb6ff;border-color:#3987e5}.verif.errato{color:#ff9aa8;border-color:#e8566c}.verif.controverso,.verif.dubbio{color:#e6c35c;border-color:#c9a227}
+  .leg-specie{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 12px;font-size:13px;color:var(--piuma)}
+  .leg-specie span{display:inline-flex;align-items:center;gap:7px}
+  .leg-specie i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .barre{display:grid;grid-template-columns:minmax(120px,220px) 1fr 44px;gap:4px 12px;align-items:center}
+  .barre .nome{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;color:var(--testo);background:none;border:none;text-align:left;padding:3px 0;font-family:inherit}
+  .barre .nome:hover{color:var(--arancio-chiaro)}
+  .barre .nome small{font-weight:400;font-style:italic;color:var(--piuma);margin-left:6px;font-family:var(--serif);font-size:13px}
+  .barre .traccia{position:relative;height:18px;display:flex;gap:2px}
+  .barre .seg{height:100%;min-width:3px}
+  .barre .seg:first-child{border-radius:4px 0 0 4px}
+  .barre .seg:last-child{border-radius:0 4px 4px 0}
+  .barre .seg:only-child{border-radius:4px}
+  .barre .riga:hover .seg,.barre .seg:hover{filter:brightness(1.15)}
+  .barre .tot{font-size:14px;font-variant-numeric:tabular-nums;color:var(--piuma);text-align:right}
+  .barre .riga{display:contents}
+  .assi{display:grid;grid-template-columns:minmax(120px,220px) 1fr 44px;gap:0 12px;margin-top:8px;font-size:12px;color:var(--piuma)}
+  .assi .scala{position:relative;height:16px;border-top:1px solid var(--linea)}
+  .assi .scala span{position:absolute;top:3px;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+  .piu-specie{margin-top:12px}
+  #sugg{position:fixed;z-index:50;pointer-events:none;background:#0f1315;border:1px solid var(--linea);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  #sugg b{color:var(--testo)}
+  @media (max-width:720px){
+    .contenitore{max-height:70vh}
+    .barre,.assi{grid-template-columns:minmax(90px,130px) 1fr 34px;gap:4px 8px}
+    .barre .nome small{display:none}
+  }
+
+  /* ---- fuori checklist, campioni, quando cantano ---- */
+  .fuori{display:inline-block;margin-left:6px;font:600 10.5px/1.6 var(--sans);letter-spacing:.03em;padding:0 6px;border-radius:999px;border:1px solid #e0b25a;color:#f0c97a;vertical-align:1px;font-style:normal}
+  .camp{display:inline-block;margin-top:3px;font-size:11.5px;color:var(--piuma);border:1px dashed var(--linea);border-radius:999px;padding:0 7px}
+  .nota-grafico{margin:12px 0 0;font-size:13px;color:var(--piuma);line-height:1.5}
+  .attese{margin-top:14px;font-size:14px}
+  .attese summary{cursor:pointer;color:var(--arancio-chiaro);font-weight:600}
+  .attese ul{columns:3 220px;margin:10px 0 0;padding-left:18px;color:#d9dddb;font-size:13.5px;line-height:1.6}
+  .attese ul small{color:var(--piuma)}
+  .quando-cantano{margin-top:24px;display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+  .istogramma h3{font-size:15px;margin:0 0 4px}
+  .istogramma p{margin:0 0 10px;font-size:13px;color:var(--piuma)}
+  .colonne{display:flex;align-items:flex-end;gap:2px;height:130px;border-bottom:1px solid var(--linea);position:relative}
+  .colonne .col{flex:1;background:#ec7a32;border-radius:3px 3px 0 0;min-height:0;position:relative}
+  .colonne .col:hover{background:#ffa25e}
+  .colonne .col.zero{background:transparent}
+  .etich{display:flex;gap:2px;margin-top:4px;font-size:11px;color:var(--piuma)}
+  .etich span{flex:1;text-align:center;overflow:visible;white-space:nowrap}
+  .richiesta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px;padding-top:14px;border-top:1px solid var(--linea)}
+  .richiesta p{margin:0;font-size:13.5px;color:var(--piuma);flex:1;min-width:240px}
+  dialog.csv{max-width:520px;width:calc(100% - 32px);background:#232a2e;color:var(--testo);border:1px solid var(--linea);border-radius:16px;padding:24px 24px 20px}
+  dialog.csv::backdrop{background:rgba(0,0,0,.6)}
+  dialog.csv h2{font-size:20px;margin:0 0 10px}
+  dialog.csv p{font-size:15px;line-height:1.55;margin:0 0 12px;color:#d9dddb}
+  dialog.csv .piccola{font-size:13px;color:var(--piuma)}
+  dialog.csv .azioni{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+  @media (max-width:720px){ .quando-cantano{grid-template-columns:1fr} }
+
+  @media (max-width:980px){ .filtri{grid-template-columns:1fr 1fr} .campo.cerca{grid-column:1/-1} }
+  @media (max-width:720px){
+    .tabella thead{display:none}
+    .tabella, .tabella tbody, .tabella tr, .tabella td{display:block;width:100%}
+    .tabella tr{padding:14px 16px;border-bottom:1px solid var(--linea)}
+    .tabella td{border:none;padding:3px 0;text-align:left!important}
+    .tabella td:last-child{padding-top:10px}
+    .tabella td[data-t]::before{content:attr(data-t) ": ";color:var(--piuma);font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<header class="testata">
+  <a class="marchio" href="../index.html" title="Tutte le riserve"><img src="../assets/logo-simbolo.png" alt="" width="42" height="40"><span><b>birdsong</b><i>tech</i><small class="in-prova">sito in fase di test</small></span></a>
+  <nav class="menu" aria-label="Sezioni del sito">
+    <a href="../index.html">Home</a>
+    <a href="archivio.html" aria-current="page">Archivio dei canti</a>
+    <a href="player.html?demo=1">Visualizzatore 3D</a>
+    <a href="schema.html">Schema flussi e dati</a>
+    <a href="statistiche.html">Statistiche</a>
+    <a href="trasmissione.html">Trasmissione dati</a>
+  </nav>
+</header>
+<div class="barra-riserva"><a href="../index.html#riserve">Tutte le riserve</a><span aria-hidden="true">›</span><a class="qui" href="index.html">Monumento Naturale Palude di Torre Flavia</a></div>
+
+<main>
+  <div class="intro">
+    <div>
+      <h1>Archivio dei canti</h1>
+      <p class="nota" data-aggiornato></p>
+    </div>
+  </div>
+
+  <form class="filtri" id="filtri" role="search" onsubmit="return false">
+    <div class="campo cerca">
+      <label for="f-testo">Specie</label>
+      <input id="f-testo" type="search" list="elenco-specie" placeholder="Es. pettirosso, Alcedo atthis…" autocomplete="off">
+      <datalist id="elenco-specie"></datalist>
+    </div>
+    <div class="campo">
+      <label for="f-dal">Dal giorno</label>
+      <input id="f-dal" type="date">
+    </div>
+    <div class="campo">
+      <label for="f-al">Al giorno</label>
+      <input id="f-al" type="date">
+    </div>
+    <div class="campo">
+      <span class="etichetta" id="l-conf">Affidabilità</span>
+      <div class="pallini" role="radiogroup" aria-labelledby="l-conf">
+        <label><input type="radio" name="conf" value="" checked> Tutte</label>
+        <label><input type="radio" name="conf" value="80"> fino all'80%</label>
+        <label><input type="radio" name="conf" value="90"> 80-90%</label>
+        <label><input type="radio" name="conf" value="100"> 90-100%</label>
+      </div>
+    </div>
+    <div class="riga-sotto">
+      <button type="button" class="azzera" id="azzera">Azzera i filtri</button>
+    </div>
+  </form>
+
+  <section class="esiti" aria-live="polite">
+    <p class="conteggio" id="conteggio"></p>
+    <div class="contenitore">
+      <table class="tabella">
+        <thead>
+          <tr>
+            <th aria-sort="descending" data-col="quando"><button type="button">Data e ora</button></th>
+            <th aria-sort="none" data-col="specie"><button type="button">Specie</button></th>
+            <th aria-sort="none" data-col="score"><button type="button">Affidabilità</button></th>
+            <th>Meteo</th>
+            <th><span class="vh">Ascolta</span></th>
+          </tr>
+        </thead>
+        <tbody id="righe"></tbody>
+      </table>
+      <div class="nessuno" id="nessuno" hidden>
+        <p>Nessun canto corrisponde a questi filtri.</p>
+        <button type="button" class="btn secondario piccolo" id="azzera2">Azzera i filtri</button>
+      </div>
+    </div>
+  </section>
+  <section class="grafico-specie" id="grafico-specie" aria-labelledby="t-grafico" hidden>
+    <h2 id="t-grafico">birdsongtech performance</h2>
+    <p class="sotto-titolo" id="g-sottotitolo">Canti riconosciuti per specie, divisi per affidabilità del riconoscimento</p>
+    <p class="sotto" id="g-sotto"></p>
+    <button type="button" class="btn secondario piccolo" id="g-tutte" hidden>← Torna a tutte le specie</button>
+    <div class="g-azioni" id="g-azioni" hidden>
+      <a class="btn piccolo" id="g-ascolta" href="#">Ascolta il canto</a>
+      <button type="button" class="btn piccolo" id="g-migra" hidden>Animazione migrazione</button>
+    </div>
+    <div class="vista" role="group" aria-label="Cosa mostrare nelle barre">
+      <button type="button" class="btn secondario piccolo" data-vista="affidabilita" aria-pressed="true">Affidabilità</button>
+      <button type="button" class="btn secondario piccolo" data-vista="verifiche" aria-pressed="false">Verifiche degli esperti</button>
+    </div>
+    <div class="leg-specie" id="leg-specie" aria-hidden="true"></div>
+    <div class="barre" id="barre" role="list"></div>
+    <div class="assi" aria-hidden="true"><span></span><div class="scala" id="scala"></div><span></span></div>
+    <button type="button" class="btn secondario piccolo piu-specie" id="piu-specie" hidden></button>
+    <p class="nota-grafico" id="nota-campione">I canti con affidabilità sotto l'85% sono un <b>campione di controllo</b>: la stazione ne salva solo uno su dieci, scelto a caso, per valutare il modello. Nelle due fasce più scure i numeri reali sono quindi più alti. I canti segnati <span class="fuori">fuori checklist</span> sono di specie non presenti nella checklist della riserva (Battisti et al. 2021): possono essere errori del modello oppure segnalazioni nuove, da verificare.</p>
+    <details class="attese" id="attese" hidden><summary id="attese-titolo"></summary><ul id="attese-lista"></ul></details>
+
+    <div class="quando-cantano">
+      <div class="istogramma">
+        <h3>Quando cantano: ora del giorno</h3>
+        <p id="q-ora-sotto">Canti per ora (ora italiana)</p>
+        <div class="colonne" id="q-ora"></div>
+        <div class="etich" id="q-ora-et"></div>
+      </div>
+      <div class="istogramma">
+        <h3>Quando cantano: mese</h3>
+        <p>Canti per mese dell'anno</p>
+        <div class="colonne" id="q-mese"></div>
+        <div class="etich" id="q-mese-et"></div>
+      </div>
+    </div>
+    <p class="nota-grafico">I due grafici seguono i filtri impostati sopra: scegli una specie per vedere quando canta. Di notte la stazione ascolta solo in alcuni mesi (ottobre-febbraio è spenta dalle 23 alle 5), quindi le ore notturne sono sottostimate. I campioni di controllo non sono conteggiati.</p>
+
+    <div class="richiesta">
+      <p>Ricercatori, ornitologi, appassionati: aiutateci a valutare il riconoscimento delle specie.</p>
+      <button type="button" class="btn piccolo" id="b-csv">Richiedi file CSV per valutazione</button>
+    </div>
+  </section>
+  <div id="sugg" hidden></div>
+  <dialog class="csv" id="d-csv" aria-labelledby="d-csv-t">
+    <h2 id="d-csv-t">Richiedi il file CSV per valutazione</h2>
+    <p>Partecipa al miglioramento del riconoscimento delle specie ascoltate nel Monumento Naturale Palude di Torre Flavia. Verifica il file e nelle note conferma e/o suggerisci il riconoscimento.</p>
+    <p class="piccola">Il pulsante apre il tuo programma di posta con un messaggio già pronto, indirizzato a riconoscimento-specie@birdsongtech.it. Aggiungi chi sei ed eventualmente l'ente: ti risponderemo con il file.</p>
+    <div class="azioni">
+      <button type="button" class="btn secondario piccolo" id="d-csv-chiudi">Annulla</button>
+      <a class="btn piccolo" id="d-csv-mail" href="#">Scrivi l'email</a>
+    </div>
+  </dialog>
+</main>
+
+<footer class="piede">
+  <div class="dentro">
+    <p>birdsongtech — monitoraggio bioacustico del Monumento Naturale Palude di Torre Flavia. Area protetta gestita dalla <a href="https://www.cittametropolitanaroma.it/homepage/aree-tematiche/ambiente/aree-protette-tutela-della-flora-della-biodiversita/" target="_blank" rel="noopener">Città Metropolitana di Roma Capitale</a>.</p>
+    <p>Puoi condividere una ricerca copiando l'indirizzo della pagina. Contatti: <a href="mailto:info@birdsongtech.it">info@birdsongtech.it</a></p>
+  </div>
+</footer>
+
+<script src="data/rilevamenti.js"></script>
+<script src="../assets/sito.js"></script>
+<script src="../data/migrazioni/indice.js"></script>
+<script src="../assets/migrazione.js"></script>
+<script>
+(function(){
+  const {D, esc, dataBreve, ora, confHTML, bottoneAscolta, specieConteggio} = BS;
+  const $ = id => document.getElementById(id);
+  const f = {testo:$('f-testo'), dal:$('f-dal'), al:$('f-al')};
+  const pallini = [...document.querySelectorAll('input[name=conf]')];
+  const fascia = () => (pallini.find(x => x.checked) || {}).value || '';
+  /* fasce di affidabilita': 80 = fino all'80%, 90 = 80-90%, 100 = 90-100% */
+  const nellaFascia = (s, v) => !v || (v === '80' ? s < 0.80 : v === '90' ? s >= 0.80 && s < 0.90 : s >= 0.90);
+  let ordine = {col:'quando', dir:-1};
+  let R = D.rilevamenti;
+
+  /* opzioni */
+  $('elenco-specie').innerHTML = specieConteggio().map(s => `<option value="${esc(s.specie)}">${esc(s.sci)}</option>`).join('');
+  const date = D.rilevamenti.map(r => r.data).sort();
+  if (date.length) for (const el of [f.dal, f.al]) { el.min = date[0]; el.max = date[date.length-1]; }
+
+  /* filtri letti dall'indirizzo: archivio.html?specie=Pettirosso&dal=...&al=... */
+  const q = new URLSearchParams(location.search);
+  f.testo.value = q.get('specie') || '';
+  f.dal.value = q.get('dal') || '';
+  f.al.value = q.get('al') || '';
+  if (q.get('giorno')) { f.dal.value = f.al.value = q.get('giorno'); }
+  { const v = q.get('conf') || ''; const p = pallini.find(x => x.value === v); if (p) p.checked = true; }
+
+  const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+
+  function aggiornaIndirizzo(){
+    const p = new URLSearchParams();
+    if (f.testo.value.trim()) p.set('specie', f.testo.value.trim());
+    if (f.dal.value) p.set('dal', f.dal.value);
+    if (f.al.value) p.set('al', f.al.value);
+    if (fascia()) p.set('conf', fascia());
+    const s = p.toString();
+    history.replaceState(null, '', s ? '?' + s : location.pathname);
+  }
+
+  function mostra(){
+    const t = norm(f.testo.value), v = fascia();
+    let lista = R.filter(r =>
+      (!t || norm(r.specie).includes(t) || norm(r.sci).includes(t)) &&
+      (!f.dal.value || r.data >= f.dal.value) &&
+      (!f.al.value || r.data <= f.al.value) &&
+      nellaFascia(r.score, v));
+
+    const chiave = {
+      quando: r => r.data + ' ' + r.ora, specie: r => norm(r.specie), score: r => r.score
+    }[ordine.col];
+    lista.sort((a,b) => (chiave(a) > chiave(b) ? 1 : chiave(a) < chiave(b) ? -1 : 0) * ordine.dir);
+
+    $('conteggio').innerHTML = lista.length
+      ? `<b>${lista.length}</b> ${lista.length === 1 ? 'canto trovato' : 'canti trovati'}`
+      : '';
+    $('nessuno').hidden = lista.length > 0 || R.length === 0;
+    if (R.length === 0) $('conteggio').textContent = "L'archivio è ancora vuoto: i canti compariranno qui dopo la prima pubblicazione.";
+    document.querySelector('.contenitore').hidden = R.length === 0;
+
+    $('righe').innerHTML = lista.map(r => {
+      const meteo = [r.temperatura != null ? `${r.temperatura} °C` : null, r.pressione != null ? `${r.pressione} hPa` : null].filter(Boolean).join(' · ') || '—';
+      return `<tr>
+        <td class="quando num">${dataBreve(r.data)}<small>ore ${ora(r.ora)}</small></td>
+        <td><span class="specie">${esc(r.specie)}</span><span class="sci">${esc(r.sci)}</span>${r.stesso_file && r.stesso_file.length ? `<span class="camp" title="Nella stessa registrazione: ${esc(r.stesso_file.map(x => x.specie).join(', '))}">+${r.stesso_file.length} ${r.stesso_file.length === 1 ? 'specie' : 'specie'} nello stesso file</span>` : ''}</td>
+        <td data-t="Affidabilità">${confHTML(r.score)}${r.campione ? '<br><span class="camp" title="Salvato a caso per valutare il modello">campione di controllo</span>' : ''}${badgeVerifica(r)}</td>
+        <td class="meteo" data-t="Meteo">${esc(meteo)}</td>
+        <td>${bottoneAscolta(r)}</td>
+      </tr>`;
+    }).join('');
+    grafico(lista);
+    quando(lista);
+    attese();
+    aggiornaIndirizzo();
+  }
+
+  for (const el of Object.values(f)) el.addEventListener('input', mostra);
+  pallini.forEach(x => x.addEventListener('change', mostra));
+  document.querySelectorAll('th[data-col] button').forEach(b => b.addEventListener('click', () => {
+    const th = b.parentElement, col = th.dataset.col;
+    ordine = {col, dir: ordine.col === col ? -ordine.dir : (col === 'quando' || col === 'score' ? -1 : 1)};
+    document.querySelectorAll('th[data-col]').forEach(x => x.setAttribute('aria-sort', 'none'));
+    th.setAttribute('aria-sort', ordine.dir > 0 ? 'ascending' : 'descending');
+    mostra();
+  }));
+  /* ---- stato della verifica degli esperti ---- */
+  function badgeVerifica(r){
+    const v = r.verifica; if (!v) return '';
+    const testo = {confermato: '✔ verificato', errato: '✘ errato' + (v.specie_corretta ? ': ' + v.specie_corretta : ''), controverso: 'controverso', dubbio: 'dubbio'}[v.stato];
+    const chi = v.revisori && v.revisori.length ? 'Verificato da ' + v.revisori.join(', ') : `${v.ok + v.errato + v.dubbio} revisori`;
+    return `<br><span class="verif ${v.stato}" title="${esc(chi)}">${esc(testo)}</span>`;
+  }
+
+  /* ---- checklist della riserva (data/rilevamenti.js -> specie, chiave nome scientifico) ---- */
+  const CHECK = () => (window.BIRDSONG && window.BIRDSONG.specie) || {};
+  const inChecklist = sci => !Object.keys(CHECK()).length || !!CHECK()[norm(sci)];
+  function attese(){
+    const viste = new Set(R.map(r => norm(r.sci)));
+    const mancano = Object.entries(CHECK()).filter(([k]) => !viste.has(k)).map(([k, v]) => ({nome: v.nome, sci: k, presenza: v.presenza}))
+      .sort((a,b) => a.nome.localeCompare(b.nome, 'it'));
+    $('attese').hidden = !mancano.length || !R.length;
+    $('attese-titolo').textContent = `Specie della checklist non ancora riconosciute: ${mancano.length} su ${Object.keys(CHECK()).length}`;
+    $('attese-lista').innerHTML = mancano.map(m => `<li>${esc(m.nome)} <small>${esc(m.presenza || '')}</small></li>`).join('');
+  }
+
+  /* ---- quando cantano: ora del giorno e mese ---- */
+  const MESI3 = ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+  function colonne(idEl, idEt, valori, etichette, cosa){
+    const max = Math.max(1, ...valori);
+    $(idEl).innerHTML = valori.map((v, i) =>
+      `<div class="col${v ? '' : ' zero'}" style="height:${v / max * 100}%" title="${cosa(i)}: ${v} ${v === 1 ? 'canto' : 'canti'}"></div>`).join('');
+    $(idEt).innerHTML = etichette.map(t => `<span>${t}</span>`).join('');
+  }
+  function quando(lista){
+    const veri = lista.filter(r => !r.campione);
+    const ore = Array(24).fill(0), mesi = Array(12).fill(0);
+    for (const r of veri){ ore[+r.ora.slice(0,2)]++; mesi[+r.data.slice(5,7) - 1]++; }
+    colonne('q-ora', 'q-ora-et', ore, ore.map((_, h) => h % 3 === 0 ? h : ''), h => `dalle ${h} alle ${h+1}`);
+    colonne('q-mese', 'q-mese-et', mesi, MESI3, m => MESI3[m]);
+    const sp = new Set(veri.map(r => r.specie));
+    $('q-ora-sotto').textContent = sp.size === 1 ? `Canti per ora (ora italiana): ${[...sp][0]}` : 'Canti per ora (ora italiana)';
+  }
+
+  /* ---- richiesta del file CSV ---- */
+  $('b-csv').addEventListener('click', () => {
+    const filtri = [f.testo.value.trim() && `specie: ${f.testo.value.trim()}`, f.dal.value && `dal ${f.dal.value}`, f.al.value && `al ${f.al.value}`,
+                    fascia() && `affidabilità: ${({'80':"fino all'80%",'90':'80-90%','100':'90-100%'})[fascia()]}`].filter(Boolean).join(', ') || 'tutto l\'archivio';
+    const corpo = `Buongiorno,\n\nvorrei ricevere il file CSV dei canti riconosciuti per verificarli.\n\nCanti richiesti: ${filtri}\nNome e cognome: \nEnte o associazione (facoltativo): \nEsperienza ornitologica (facoltativo): \n\nGrazie`;
+    $('d-csv-mail').href = 'mailto:riconoscimento-specie@birdsongtech.it?subject=' + encodeURIComponent('RICHIESTA FILE CSV') + '&body=' + encodeURIComponent(corpo);
+    $('d-csv').showModal();
+  });
+  $('d-csv-chiudi').addEventListener('click', () => $('d-csv').close());
+  $('d-csv-mail').addEventListener('click', () => setTimeout(() => $('d-csv').close(), 300));
+  $('d-csv').addEventListener('click', e => { if (e.target === $('d-csv')) $('d-csv').close(); });
+
+  /* ---- grafico: canti per specie, divisi per fascia di affidabilita' ---- */
+  const VISTE = {
+    affidabilita: {chiavi: ['alta','media','bassa'],
+      col: {alta:'#ffc896', media:'#ec7a32', bassa:'#a84e1c'},
+      nomi: {alta:'affidabilità 90-100%', media:'80-90%', bassa:"fino all'80%"},
+      classe: r => r.score >= 0.90 ? 'alta' : r.score >= 0.80 ? 'media' : 'bassa'},
+    verifiche: {chiavi: ['ok','no','incerto','nv'],
+      col: {ok:'#3987e5', no:'#e8566c', incerto:'#c9a227', nv:'#4a5257'},
+      nomi: {ok:'corretti', no:'sbagliati', incerto:'controversi o dubbi', nv:'non ancora verificati'},
+      classe: r => !r.verifica ? 'nv' : r.verifica.stato === 'confermato' ? 'ok' : r.verifica.stato === 'errato' ? 'no' : 'incerto'}
+  };
+  let vista = 'affidabilita';
+  document.querySelectorAll('.vista [data-vista]').forEach(b => b.addEventListener('click', () => {
+    vista = b.dataset.vista;
+    document.querySelectorAll('.vista [data-vista]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    mostra();
+  }));
+  const PRIME = 15;
+  let tutte = false;
+  function grafico(lista){
+    const sez = $('grafico-specie'), V = VISTE[vista];
+    $('g-sottotitolo').textContent = vista === 'verifiche'
+      ? 'Canti riconosciuti per specie, divisi secondo il giudizio dei revisori esperti'
+      : 'Canti riconosciuti per specie, divisi per affidabilità del riconoscimento';
+    $('leg-specie').innerHTML = V.chiavi.map(k => `<span><i style="background:${V.col[k]}"></i>${V.nomi[k]}</span>`).join('');
+    sez.hidden = !lista.length;
+    if (!lista.length) return;
+    const m = new Map();
+    for (const r of lista){
+      const e = m.get(r.specie) || {specie:r.specie, sci:r.sci, n:0};
+      const k = V.classe(r); e[k] = (e[k] || 0) + 1; e.n++;
+      m.set(r.specie, e);
+    }
+    const elenco = [...m.values()].sort((a,b) => b.n - a.n || a.specie.localeCompare(b.specie,'it'));
+    const max = elenco[0].n;
+    const passo = max <= 5 ? 1 : max <= 10 ? 2 : max <= 25 ? 5 : max <= 50 ? 10 : max <= 125 ? 25 : max <= 250 ? 50 : 100;
+    const fondo = Math.ceil(max / passo) * passo;
+    const filtrato = f.testo.value.trim() || f.dal.value || f.al.value || fascia();
+    $('g-sotto').textContent = `${lista.length} ${lista.length === 1 ? 'canto' : 'canti'} di ${elenco.length} ${elenco.length === 1 ? 'specie' : 'specie diverse'}` +
+      (filtrato ? ', con i filtri impostati sopra.' : ', tutto l\'archivio.') + (f.testo.value.trim() ? ' Clicca di nuovo il nome, o il pulsante qui sotto, per tornare a tutte le specie.' : ' In alto le specie più presenti. Clicca un nome per vederne i canti.');
+    $('g-tutte').hidden = !f.testo.value.trim();
+    azioniSpecie(lista);
+    const mostrate = tutte ? elenco : elenco.slice(0, PRIME);
+    $('barre').innerHTML = mostrate.map(e => {
+      const seg = V.chiavi.filter(k => e[k]).map(k =>
+        `<span class="seg" style="width:${e[k]/fondo*100}%;background:${V.col[k]}" data-k="${k}" data-v="${e[k]}"></span>`).join('');
+      return `<div class="riga" role="listitem" data-specie="${esc(e.specie)}" data-n="${e.n}">
+        <button type="button" class="nome" title="Mostra i canti di ${esc(e.specie)}">${esc(e.specie)}${inChecklist(e.sci) ? '' : '<span class="fuori">fuori checklist</span>'}<small>${esc(e.sci)}</small></button>
+        <div class="traccia" aria-label="${esc(e.specie)}: ${e.n} canti (${V.chiavi.map(k => `${V.nomi[k]}: ${e[k] || 0}`).join(', ')})">${seg}</div>
+        <span class="tot">${e.n}</span></div>`;
+    }).join('');
+    let tacche = '';
+    for (let v = 0; v <= fondo; v += passo) tacche += `<span style="left:${v/fondo*100}%">${v}</span>`;
+    $('scala').innerHTML = tacche;
+    const piu = $('piu-specie');
+    piu.hidden = elenco.length <= PRIME;
+    piu.textContent = tutte ? `Mostra solo le prime ${PRIME}` : `Mostra tutte le ${elenco.length} specie`;
+  }
+  /* specie scelta: pulsanti "Ascolta il canto" (visualizzatore 3D) e "Animazione migrazione" (solo se ci sono dati certi) */
+  function azioniSpecie(lista){
+    const sp = f.testo.value.trim();
+    const suoi = sp ? lista.filter(r => r.specie === sp) : [];
+    $('g-azioni').hidden = !suoi.length;
+    if (!suoi.length) return;
+    const conAudio = suoi.filter(r => r.audio).sort((a,b) => (b.score||0) - (a.score||0));
+    const asc = $('g-ascolta');
+    asc.hidden = !conAudio.length;
+    if (conAudio.length) asc.href = BS.linkPlayer ? BS.linkPlayer(conAudio[0]) : `player.html?id=${encodeURIComponent(conAudio[0].id)}`;
+    const sci = suoi[0].sci, migra = $('g-migra');
+    migra.hidden = !(window.BSMigrazione && BSMigrazione.disponibile(sci));
+    migra.dataset.sci = sci;
+  }
+  $('g-migra').addEventListener('click', e => BSMigrazione.apri(e.currentTarget.dataset.sci));
+  $('piu-specie').addEventListener('click', () => { tutte = !tutte; mostra(); });
+  $('barre').addEventListener('click', e => {
+    const b = e.target.closest('.nome'); if (!b) return;
+    const sp = b.closest('.riga').dataset.specie;
+    if (f.testo.value.trim() === sp){ f.testo.value = ''; mostra(); return; }   // secondo clic sulla stessa specie: toglie il filtro
+    f.testo.value = sp; mostra();
+    document.querySelector('.esiti').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  $('g-tutte').addEventListener('click', () => { f.testo.value = ''; mostra(); });
+  /* suggerimento al passaggio del mouse */
+  const sugg = $('sugg');
+
+  $('barre').addEventListener('mousemove', e => {
+    const seg = e.target.closest('.seg'), riga = e.target.closest('.riga');
+    if (!riga || !seg){ sugg.hidden = true; return; }
+    const n = +riga.dataset.n, v = +seg.dataset.v;
+    sugg.innerHTML = `<b>${esc(riga.dataset.specie)}</b><br>${VISTE[vista].nomi[seg.dataset.k]}: ${v} ${v === 1 ? 'canto' : 'canti'} (${Math.round(v/n*100)}%)<br>totale: ${n}`;
+    sugg.hidden = false;
+    const w = sugg.offsetWidth;
+    sugg.style.left = Math.min(e.clientX + 14, innerWidth - w - 8) + 'px';
+    sugg.style.top = (e.clientY + 14) + 'px';
+  });
+  $('barre').addEventListener('mouseleave', () => { sugg.hidden = true; });
+
+  /* auto-aggiornamento: ricarica i dati ogni 30 minuti */
+  setInterval(() => {
+    const sc = document.createElement('script');
+    sc.src = 'data/rilevamenti.js?t=' + Date.now();
+    sc.onload = () => { if (window.BIRDSONG) R = window.BIRDSONG.rilevamenti || R; mostra(); sc.remove(); };
+    document.body.appendChild(sc);
+  }, 30 * 60 * 1000);
+
+  function azzera(){ f.testo.value=''; f.dal.value=''; f.al.value=''; pallini[0].checked=true; mostra(); }
+  $('azzera').addEventListener('click', azzera);
+  $('azzera2').addEventListener('click', azzera);
+  mostra();
+})();
+</script>
+</body>
+</html>

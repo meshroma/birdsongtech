@@ -17,7 +17,9 @@ Uso (sul PC, serve internet):
 Per scegliere una foto diversa o spostare il ritaglio, compila assets/specie/scelte.csv:
   codice,file_commons,ritaglio
   ERIRUB,File:Erithacus rubecula with cocked head.jpg,alto
-(ritaglio: alto, centro, basso; meta-alta / meta-bassa per i fotomontaggi di due foto una sopra l'altra).
+(ritaglio: alto, centro, basso; meta-alta / meta-bassa per i fotomontaggi di due foto una sopra l'altra;
+ dal 2/12/2026 anche zoom=0.7 per allargare, x=0.3 / y=0.33 per spostare l'inquadratura, ruota=90 per ruotare;
+ si possono combinare, separati da spazi, es. "zoom=0.75 alto").
 Poi rilancia lo script con quei codici.
 Alla fine apri assets/specie/anteprima.html per controllare tutte le foto in una pagina.
 """
@@ -126,26 +128,38 @@ def info_file(titolo_file):
 
 
 def ritaglia(dati_immagine, posizione="centro"):
-    from PIL import Image, ImageOps
+    """Ritaglio 4:3. 'posizione' e' una o piu' parole separate da spazi (colonna 'ritaglio' di scelte.csv):
+       alto / centro / basso         quale parte tenere se la foto e' piu' alta del 4:3
+       meta-alta / meta-bassa        fotomontaggi di due foto una sopra l'altra: tiene solo quella meta'
+       zoom=0.7                      sotto 1 allarga l'inquadratura (zoom indietro); oltre i bordi della foto
+                                     il riquadro si completa con la foto stessa sfocata
+       x=0.3  y=0.33                 posizione dell'inquadratura da 0 (sinistra/alto) a 1 (destra/basso)
+       ruota=90                      ruota la foto in senso antiorario (gradi) prima di ritagliare
+    """
+    from PIL import Image, ImageOps, ImageFilter
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(dati_immagine))).convert("RGB")
+    parole = (posizione or "centro").lower().split()
+    opz = dict(p.split("=", 1) for p in parole if "=" in p)
+    if "ruota" in opz:
+        im = im.rotate(float(opz["ruota"]), expand=True)
     w, h = im.size
-    # fotomontaggi con due foto una sopra l'altra: tengo solo la meta' indicata, poi ritaglio centrato
-    if posizione in ("meta-alta", "meta-bassa"):
-        im = im.crop((0, 0, w, h // 2)) if posizione == "meta-alta" else im.crop((0, h - h // 2, w, h))
+    if "meta-alta" in parole or "meta-bassa" in parole:
+        im = im.crop((0, 0, w, h // 2)) if "meta-alta" in parole else im.crop((0, h - h // 2, w, h))
         w, h = im.size
-        posizione = "centro"
     rapporto = LARGHEZZA / ALTEZZA
-    if w / h > rapporto:                      # troppo larga: taglio ai lati (centrato)
-        nw = int(h * rapporto)
-        x = (w - nw) // 2
-        im = im.crop((x, 0, x + nw, h))
-    else:                                     # troppo alta: taglio sopra/sotto secondo "posizione"
-        nh = int(w / rapporto)
-        y = {"alto": 0, "basso": h - nh}.get(posizione, (h - nh) // 2)
-        im = im.crop((0, y, w, y + nh))
-    im = im.resize((LARGHEZZA, ALTEZZA), Image.LANCZOS)
+    cw, ch = (h * rapporto, h) if w / h > rapporto else (w, w / rapporto)   # riquadro 4:3 piu' grande dentro la foto
+    zoom = float(opz.get("zoom", 1))
+    cw, ch = cw / zoom, ch / zoom
+    x = float(opz.get("x", 0.5))
+    y = float(opz.get("y", {"alto": 0, "basso": 1}.get(next((p for p in parole if p in ("alto", "basso")), ""), 0.5)))
+    left, top = (w - cw) * x, (h - ch) * y
+    # tela 4:3: sotto, la foto sfocata (serve solo se lo zoom esce dai bordi); sopra, la foto nitida
+    sfondo = im.resize((LARGHEZZA, ALTEZZA), Image.LANCZOS).filter(ImageFilter.GaussianBlur(25))
+    scala = LARGHEZZA / cw
+    nitida = im.resize((max(1, round(w * scala)), max(1, round(h * scala))), Image.LANCZOS)
+    sfondo.paste(nitida, (round(-left * scala), round(-top * scala)))
     uscita = io.BytesIO()
-    im.save(uscita, "JPEG", quality=82, optimize=True, progressive=True)
+    sfondo.save(uscita, "JPEG", quality=82, optimize=True, progressive=True)
     return uscita.getvalue()
 
 

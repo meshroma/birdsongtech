@@ -1,12 +1,17 @@
 /* birdsongtech - animazione della migrazione in una finestra sopra la pagina.
    Uso: BSMigrazione.apri('ciconia ciconia')  (le specie disponibili sono in data/migrazioni/indice.js)
    Ogni punto e' un individuo seguito via satellite; la scia mostra gli ultimi giorni di viaggio. */
+/* cartella principale del sito (quella che contiene assets/), ricavata dall'indirizzo di questo script */
+const RADICE = new URL('..', document.currentScript.src);
 (function(){
   const IND = window.BIRDSONG_MIGRAZIONI || {};
   const MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
   const DURATA = 18;          // secondi per l'intera stagione
   const SCIA = 12;            // giorni di scia dietro ogni punto
-  const TORRE_FLAVIA = [41.96, 12.05];
+  // la riserva della pagina (da riserve.json, via pubblica.py); senza dati: Torre Flavia
+  const RIS = (window.BIRDSONG || {}).riserva || {};
+  const TORRE_FLAVIA = [RIS.lat || 41.96, RIS.lon || 12.05];
+  const NOME_RIS = RIS.nome_mappa || 'Torre Flavia';
   const cache = {};
   let dlg, tela, ctx, stato = null, dimensiona = () => {};
   addEventListener('resize', () => dimensiona());
@@ -14,6 +19,7 @@
   function disponibile(sci){ return !!IND[String(sci || '').toLowerCase()]; }
 
   function carica(url){
+    url = new URL(url, RADICE).href;
     if (!cache[url]) cache[url] = fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     return cache[url];
   }
@@ -76,7 +82,7 @@
           <ul class="leg">
             <li><i class="viaggio"></i>Punto chiaro: in viaggio</li>
             <li><i class="arrivo"></i>Punto arancio: arrivata ai quartieri d'inverno</li>
-            <li><i class="tf"></i>Cerchio bianco: Torre Flavia</li>
+            <li><i class="tf"></i>Cerchio bianco: ${NOME_RIS}</li>
           </ul>
           <p class="crediti"></p>
         </div>
@@ -135,7 +141,7 @@
     // Torre Flavia
     const tx = X(TORRE_FLAVIA[1]), ty = Y(TORRE_FLAVIA[0]);
     f.strokeStyle = '#ffffff'; f.lineWidth = 1.2; f.beginPath(); f.arc(tx, ty, 4, 0, 7); f.stroke();
-    f.fillStyle = 'rgba(255,255,255,.85)'; f.font = '600 11px Montserrat, system-ui, sans-serif'; f.fillText('Torre Flavia', tx + 7, ty + 4);
+    f.fillStyle = 'rgba(255,255,255,.85)'; f.font = '600 11px Montserrat, system-ui, sans-serif'; f.fillText(NOME_RIS, tx + 7, ty + 4);
     // equatore
     f.strokeStyle = 'rgba(255,255,255,.08)'; f.setLineDash([3, 5]); f.beginPath(); f.moveTo(0, Y(0)); f.lineTo(W, Y(0)); f.stroke(); f.setLineDash([]);
     f.fillStyle = 'rgba(255,255,255,.25)'; f.font = 'italic 10px system-ui, sans-serif'; f.fillText('equatore', W - 56, Y(0) - 4);

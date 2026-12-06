@@ -25,8 +25,9 @@
     const p = Math.round((score||0)*100);
     return `<span class="conf" title="Affidabilità del riconoscimento"><i><b style="width:${p}%"></b></i>${p}%</span>`;
   }
-  // la stazione di ascolto e' unica: ovunque si usa il nome ufficiale dell'area protetta
-  const LUOGO = 'Monumento Naturale Palude di Torre Flavia';
+  // una stazione per riserva: ovunque si usa il nome ufficiale dell'area protetta (da riserve.json, via pubblica.py)
+  const RISERVA = D.riserva || {nome:'Monumento Naturale Palude di Torre Flavia', nome_breve:'Palude di Torre Flavia'};
+  const LUOGO = RISERVA.nome;
   function nomeNodo(n){ return LUOGO; }
   function schedaSpecie(r){ return (D.specie || {})[String(r && r.sci || '').toLowerCase()] || null; }
   function fotoHTML(sc, classe='foto'){
@@ -58,7 +59,7 @@
     return [...m.values()].sort((a,b) => b.n - a.n || a.specie.localeCompare(b.specie,'it'));
   }
 
-  window.BS = {D, esc, dataLunga, dataBreve, ora, perc, confHTML, nomeNodo, LUOGO, schedaSpecie, fotoHTML, linkPlayer, bottoneAscolta, specieConteggio, ONDE};
+  window.BS = {D, RISERVA, esc, dataLunga, dataBreve, ora, perc, confHTML, nomeNodo, LUOGO, schedaSpecie, fotoHTML, linkPlayer, bottoneAscolta, specieConteggio, ONDE};
 
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-aggiornato]').forEach(el => {

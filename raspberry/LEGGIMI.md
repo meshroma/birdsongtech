@@ -5,7 +5,7 @@ Raspberry Pi 3 (Debian 13), con la Heltec V3 collegata via USB (`/dev/ttyUSB0`) 
 | File | A cosa serve |
 |---|---|
 | `gateway.py` | Riceve i messaggi `BS1` dalla stazione in campo, risponde con conferma e ora esatta, scrive `birdsong_log.csv` |
-| `display_last.py` | Testo del display LCD: ultima ricezione, nodo, file validi (80% o più) dell'ultima ricezione, batteria della stazione. Driver e servizio del display invariati; la versione precedente è in `originali/` |
+| `display_last.py` | Testo del display LCD: IP e temperatura della CPU del Raspberry, ultima ricezione (su una riga), spazio usato sulla microSD della stazione (dal `BS1 H`, firmware 0.6), nodo, file validi (80% o più) dell'ultima ricezione, batteria della stazione, segnale radio. Driver e servizio del display invariati; la versione precedente è in `originali/` |
 | `specie.csv` | Tabella codice → nome italiano → nome scientifico (i codici li usa la XIAO) |
 | `stazioni.csv` | Sigla della stazione (es. `TF01`) → nome del nodo, coordinate, quota |
 | `birdsong.service`, `birdsong-display.service` | I servizi systemd che fanno partire i due script all'accensione (invariati, **da non toccare**) |
@@ -75,3 +75,8 @@ Il gateway manda alla stazione in campo l'ora del Raspberry, che a sua volta la 
 
 - Una nuova specie riconosciuta dal modello: aggiungi una riga a `specie.csv`, con un codice di 6 lettere: le prime 3 del genere più le prime 3 della specie, es. `Cettia cetti` → `CETCET`. Poi ricopia il file sul Pi e riavvia il servizio. I codici sconosciuti finiscono comunque nel log, con il codice al posto del nome, e il gateway li segnala.
 - Una nuova stazione in campo: aggiungi una riga a `stazioni.csv`.
+
+## Display con più stazioni (dic 2026)
+`display_last.py` mostra una schermata per stazione, alternate ogni 20 s (`ALTERNANZA_S`).
+Le stazioni sono nella lista `STAZIONI` in cima al file: per una nuova riserva basta aggiungere una riga, es. `("CN01", "Canale Monterano")`.
+Una stazione che non ha ancora trasmesso mostra "in attesa di dati". Copia precedente in `prove/display_last_prima_CN01.py`.

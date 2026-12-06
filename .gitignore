@@ -209,3 +209,6 @@ prove/
 darkmesh/
 # dati originali delle migrazioni (Movebank): grandi, restano sul PC
 migrazione_dati/
+
+# suoni per l'addestramento del modello (scaricati da xeno-canto e nostri): solo sul PC
+addestramento/

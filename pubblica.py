@@ -38,7 +38,42 @@ CSV_RADIO = os.path.join(CARTELLA, "radio.csv")                # qualita' del co
 CARTELLA_IMPORT = os.path.join(CARTELLA, "da_importare")       # qui copi i .wav scaricati dalla XIAO
 CARTELLA_IMPORTATI = os.path.join(CARTELLA_IMPORT, "_importati")  # i .wav gia' pubblicati finiscono qui
 CARTELLA_AUDIO = os.path.join(CARTELLA, "audio")                # audio pubblicati sul sito
-CARTELLA_DATI = os.path.join(CARTELLA, "data")
+CARTELLA_DATI = os.path.join(CARTELLA, "data")   # dati comuni (elenco riserve, migrazioni)
+
+# ---- riserve: ogni riserva ha la sua cartella del sito (es. torre-flavia/) con i propri dati in <cartella>/data/
+FILE_RISERVE = os.path.join(CARTELLA, "riserve.json")
+TAB_STAZIONI = os.path.join(CARTELLA, "raspberry", "stazioni.csv")   # sigla, nodo, ..., riserva, radio_id
+with open(FILE_RISERVE, encoding="utf-8") as _f:
+    RISERVE = json.load(_f)
+RISERVA_PRINCIPALE = RISERVE[0]["sigla"]     # nodi sconosciuti e dati storici finiscono qui
+RIS = RISERVE[0]                             # riserva che si sta esportando (vedi esporta_riserva)
+
+
+def _leggi_stazioni():
+    nodi, radio = {}, {}
+    if os.path.exists(TAB_STAZIONI):
+        with open(TAB_STAZIONI, newline="", encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                ris = (r.get("riserva") or RISERVA_PRINCIPALE).strip()
+                for k in (r.get("sigla"), r.get("nodo")):
+                    if k and k.strip():
+                        nodi[k.strip()] = ris
+                if (r.get("radio_id") or "").strip():
+                    radio[r["radio_id"].strip()] = ris
+    return nodi, radio
+
+
+NODO_RISERVA, RADIO_RISERVA = _leggi_stazioni()
+
+
+def riserva_di(nodo):
+    """Sigla della riserva di un nodo/stazione (es. TORRE_FLAVIA_01 -> tf)."""
+    return NODO_RISERVA.get((nodo or "").strip(), RISERVA_PRINCIPALE)
+
+
+def mia(nodo):
+    """True se il nodo appartiene alla riserva che si sta esportando."""
+    return riserva_di(nodo) == RIS["sigla"]
 
 # ---- Internet Archive
 ARCHIVE_ATTIVO = True                       # False = nessun caricamento (gli audio restano solo sul PC)
@@ -48,7 +83,10 @@ LICENZA = "https://creativecommons.org/licenses/by-nc-sa/4.0/"   # licenza delle
 MODO_LOCALE = "--locale" in sys.argv
 # Rilevamenti dimostrativi: restano visibili sul sito anche senza audio.
 # Quando arrivano i primi canti veri, svuota l'elenco:  DIMOSTRATIVI = set()
-DIMOSTRATIVI = {"2026-10-30 10:21:00", "2026-10-30 11:15:30", "2026-10-30 14:02:15"}
+DIMOSTRATIVI = {"2026-10-30 10:21:00", "2026-10-30 11:15:30", "2026-10-30 14:02:15",
+                "2026-12-03 16:52:58"}   # Monterano: merlo dimostrativo
+# audio dei rilevamenti dimostrativi (percorso relativo alla cartella della riserva)
+AUDIO_DIMOSTRATIVI = {"2026-12-03 16:52:58": "demo_merlo.wav"}
 
 # Posizione della postazione usata quando una riga non ha coordinate GPS
 STAZIONE_DEFAULT = {"lat": 41.95970, "lon": 12.05215}
@@ -168,6 +206,19 @@ def numero(valore, tipo=float):
         return None
 
 
+def leggi_csv(percorso):
+    """Apre un CSV scritto dal Raspberry togliendo i byte nulli: se il Raspberry perde la corrente mentre
+    scrive, sulla SD possono restare righe piene di zeri, che fermerebbero la lettura."""
+    import io
+    with open(percorso, "rb") as f:
+        dati = f.read()
+    nulli = dati.count(b"\x00")
+    if nulli:
+        print(f"[!] {os.path.basename(percorso)}: tolti {nulli} byte nulli (riga rovinata da uno spegnimento del Raspberry)")
+        dati = dati.replace(b"\x00", b"")
+    return io.StringIO(dati.decode("utf-8-sig", errors="replace"), newline="")
+
+
 def importa_log(conn):
     """Inserisce nel DB le righe del CSV non ancora presenti."""
     if not os.path.exists(CSV_LOG):
@@ -175,7 +226,7 @@ def importa_log(conn):
         return 0
     cur = conn.cursor()
     nuovi = scartati = 0
-    with open(CSV_LOG, newline="", encoding="utf-8-sig") as f:
+    with leggi_csv(CSV_LOG) as f:
         for n, row in enumerate(csv.DictReader(f), start=2):
             row = {(k or "").strip(): (v or "").strip() for k, v in row.items()}
             ts, nodo, specie = row.get("timestamp"), row.get("nodo"), row.get("specie_ita")
@@ -216,7 +267,7 @@ def importa_telemetria(conn):
         return 0
     cur = conn.cursor()
     nuovi = 0
-    with open(CSV_TELEMETRIA, newline="", encoding="utf-8-sig") as f:
+    with leggi_csv(CSV_TELEMETRIA) as f:
         for row in csv.DictReader(f):
             ts, nodo = (row.get("timestamp") or "").strip(), (row.get("nodo") or "").strip()
             try:
@@ -277,9 +328,37 @@ def durata_wav(percorso):
         return None
 
 
+def scompatta_zip():
+    """Gli scarichi dalla stazione arrivano come .zip: estrae i .wav in da_importare/ e rinomina lo zip."""
+    import zipfile
+    for nome in sorted(os.listdir(CARTELLA_IMPORT)):
+        if not nome.lower().endswith(".zip"):
+            continue
+        percorso = os.path.join(CARTELLA_IMPORT, nome)
+        estratti = 0
+        try:
+            with zipfile.ZipFile(percorso) as z:
+                for voce in z.infolist():
+                    base = os.path.basename(voce.filename)
+                    if voce.is_dir() or not base.lower().endswith(".wav"):
+                        continue
+                    destinazione = os.path.join(CARTELLA_IMPORT, base)   # solo il nome: niente sottocartelle
+                    if os.path.exists(destinazione):
+                        continue
+                    with z.open(voce) as sorgente, open(destinazione, "wb") as uscita:
+                        shutil.copyfileobj(sorgente, uscita)
+                    estratti += 1
+        except zipfile.BadZipFile:
+            print(f"[!] {nome}: archivio rovinato o incompleto, lo lascio dov'e'")
+            continue
+        os.replace(percorso, percorso + ".importato")
+        print(f"[OK] {nome}: {estratti} file audio estratti")
+
+
 def importa_audio(conn):
     """Associa i .wav in da_importare/ ai rilevamenti e li copia in audio/AAAA/MM/."""
     os.makedirs(CARTELLA_IMPORT, exist_ok=True)
+    scompatta_zip()
     wav = [f for f in os.listdir(CARTELLA_IMPORT)
            if f.lower().endswith(".wav") and os.path.isfile(os.path.join(CARTELLA_IMPORT, f))]
     if not wav:
@@ -335,17 +414,18 @@ MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", 
         "settembre", "ottobre", "novembre", "dicembre"]
 
 
-def metadati_item(anno, mese):
+def metadati_item(anno, mese, ris=None):
+    ris = ris or RISERVE[0]
     md = {
         "mediatype": "audio",
         "collection": "test_collection" if ARCHIVE_PROVA else "opensource_audio",
-        "title": f"birdsongtech - Canti di uccelli, Palude di Torre Flavia, {MESI[mese - 1]} {anno}",
+        "title": f"birdsongtech - Canti di uccelli, {ris['nome_breve']}, {MESI[mese - 1]} {anno}",
         "creator": "birdsongtech",
-        "description": ("Registrazioni bioacustiche della stazione di ascolto nel Monumento Naturale "
-                        "Palude di Torre Flavia (Ladispoli, Roma). Ogni file e' stato riconosciuto "
+        "description": (f"Registrazioni bioacustiche della stazione di ascolto nel {ris['nome']} "
+                        f"({ris['luogo']}). Ogni file e' stato riconosciuto "
                         "automaticamente da un modello TinyML su XIAO ESP32-S3. "
                         "Archivio consultabile su https://www.birdsongtech.it"),
-        "subject": ["birdsong", "canto degli uccelli", "bioacustica", "Torre Flavia", "Ladispoli",
+        "subject": ["birdsong", "canto degli uccelli", "bioacustica", ris["nome_mappa"], ris["luogo"].split(" (")[0],
                     "field recording", "TinyML"],
         "date": f"{anno}-{mese:02d}",
         "language": "ita",
@@ -360,7 +440,7 @@ def carica_su_archive(conn):
     if MODO_LOCALE or not ARCHIVE_ATTIVO:
         return 0
     cur = conn.cursor()
-    cur.execute("""SELECT MIN(id), MIN(timestamp), audio_locale FROM rilevamenti_bioacustici
+    cur.execute("""SELECT MIN(id), MIN(timestamp), audio_locale, MIN(nodo) FROM rilevamenti_bioacustici
                    WHERE audio_locale IS NOT NULL AND audio_url IS NULL GROUP BY audio_locale ORDER BY MIN(timestamp)""")
     da_caricare = cur.fetchall()
     if not da_caricare:
@@ -377,16 +457,17 @@ def carica_su_archive(conn):
         return 0
 
     caricati = 0
-    for rid, ts, locale in da_caricare:
+    for rid, ts, locale, nodo in da_caricare:
+        ris = next(r for r in RISERVE if r["sigla"] == riserva_di(nodo))
         percorso = os.path.join(CARTELLA, *locale.split("/"))
         if not os.path.exists(percorso):
             print(f"    [!] file mancante: {locale}")
             continue
         dt = datetime.strptime(ts, FORMATO_TS)
-        item = f"{ARCHIVE_PREFISSO}-{dt:%Y}-{dt:%m}"
+        item = f"{ris.get('archive_prefisso') or ARCHIVE_PREFISSO}-{dt:%Y}-{dt:%m}"
         nome = os.path.basename(percorso)
         try:
-            risposte = ia.upload(item, files={nome: percorso}, metadata=metadati_item(dt.year, dt.month),
+            risposte = ia.upload(item, files={nome: percorso}, metadata=metadati_item(dt.year, dt.month, ris),
                                  retries=3, retries_sleep=20, verbose=False)
             ok = all(r.status_code == 200 for r in risposte)
         except Exception as e:  # rete assente, credenziali errate, ...
@@ -444,13 +525,14 @@ def schede_specie():
     with open(TAB_SPECIE, newline="", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             cod = r["codice"].strip().upper()
-            foto = f"assets/specie/{cod}.jpg"
+            foto = f"assets/specie/{cod}.jpg"          # percorso nel progetto
+            col = RIS.get("colonna_presenza") or "presenza"
             c = crediti.get(cod)
             schede[r["nome_sci"].strip().lower()] = {
                 "codice": cod,
                 "nome": r["nome_ita"].strip(),
-                "presenza": testo_presenza(r.get("presenza")),
-                "foto": foto if c and os.path.exists(os.path.join(CARTELLA, *foto.split("/"))) else None,
+                "presenza": testo_presenza(r.get(col)),
+                "foto": "../" + foto if c and os.path.exists(os.path.join(CARTELLA, *foto.split("/"))) else None,
                 "credito": {k: c.get(k) for k in ("autore", "licenza", "url_licenza", "pagina")} if c else None,
             }
     return schede
@@ -475,10 +557,12 @@ def esporta_statistiche(conn):
         return giorni.setdefault(d, {"canti": 0, "t": [], "u": [], "p": [], "r": [], "b": []})
 
     cur = conn.cursor()
-    misure = list(cur.execute("SELECT timestamp, batteria_perc, temperatura, pressione, umidita FROM telemetria"))
-    misure += list(cur.execute("""SELECT timestamp, batteria_perc, temperatura, pressione, umidita
+    misure = list(cur.execute("SELECT timestamp, batteria_perc, temperatura, pressione, umidita, nodo FROM telemetria"))
+    misure += list(cur.execute("""SELECT timestamp, batteria_perc, temperatura, pressione, umidita, nodo
                                   FROM rilevamenti_bioacustici"""))
-    for ts, bat, t, p, u in misure:
+    for ts, bat, t, p, u, nodo in misure:
+        if not mia(nodo):
+            continue
         g = giorno(ts[:10])
         if t is not None: g["t"].append(t)
         if u is not None: g["u"].append(u)
@@ -488,7 +572,9 @@ def esporta_statistiche(conn):
         if r is not None: g["r"].append(r)
     # minuti di ascolto: il massimo fra i valori "oggi" del giorno e il totale "ieri" mandato il giorno dopo
     ascolto = {}
-    for ts, oggi, ieri in cur.execute("SELECT timestamp, ascolto_oggi_min, ascolto_ieri_min FROM telemetria"):
+    for ts, oggi, ieri, nodo in cur.execute("SELECT timestamp, ascolto_oggi_min, ascolto_ieri_min, nodo FROM telemetria"):
+        if not mia(nodo):
+            continue
         d = ts[:10]
         if oggi is not None:
             ascolto[d] = max(ascolto.get(d, 0), oggi)
@@ -497,7 +583,9 @@ def esporta_statistiche(conn):
             ascolto[prima] = max(ascolto.get(prima, 0), ieri)
     for d in ascolto:
         giorno(d)
-    for ts, score, campione in cur.execute("SELECT timestamp, score_tinyml, campione FROM rilevamenti_bioacustici"):
+    for ts, score, campione, nodo in cur.execute("SELECT timestamp, score_tinyml, campione, nodo FROM rilevamenti_bioacustici"):
+        if not mia(nodo):
+            continue
         if (score or 0) >= SOGLIA_VALIDI - 1e-9 and not campione:   # i campioni di controllo non contano
             giorno(ts[:10])["canti"] += 1
 
@@ -532,10 +620,12 @@ def importa_radio(conn):
     interi = {"rssi", "hop", "uptime_s", "batteria_perc", "rx_tot", "rx_err", "rx_dup", "tx_tot", "nodi_online"}
     nuove = 0
     cur = conn.cursor()
-    with open(CSV_RADIO, newline="", encoding="utf-8") as f:
+    with leggi_csv(CSV_RADIO) as f:
         for r in csv.DictReader(f):
             if not r.get("timestamp") or not r.get("nodo") or not r.get("tipo"):
                 continue
+            if not re.match(r"\d{4}-\d\d-\d\d \d\d:\d\d", r["timestamp"]):
+                continue                     # riga rovinata
             valori = []
             for c in COLONNE_RADIO:
                 v = (r.get(c) or "").strip()
@@ -556,6 +646,8 @@ def esporta_radio(conn):
     cur = conn.cursor()
     righe = [dict(zip(COLONNE_RADIO, r)) for r in
              cur.execute(f"SELECT {','.join(COLONNE_RADIO)} FROM radio ORDER BY timestamp")]
+    righe = [r for r in righe if r["tipo"] == "BASE"
+             or RADIO_RISERVA.get(r["nodo"], RISERVA_PRINCIPALE) == RIS["sigla"]]
     cartella = os.path.join(CARTELLA_DATI, "radio")
     os.makedirs(cartella, exist_ok=True)
 
@@ -593,7 +685,7 @@ def esporta_radio(conn):
         g = giorno(r["timestamp"][:10])
         if r["tipo"] in ("H", "D"):
             g["msg"] += 1
-            if r["relay"]:
+            if r["relay"] and (r["hop"] or 0) > 0:      # arrivato diretto: nessun ripetitore da contare
                 relay[r["relay"]] = relay.get(r["relay"], 0) + 1
         if r["tipo"] in ("H", "D", "TEL"):
             if r["snr"] is not None: g["snr"].append(r["snr"])
@@ -909,10 +1001,14 @@ def esporta_dati(conn):
     rilevamenti, nodi, in_attesa = [], {}, 0
     voti = stato_verifiche(conn)
     for (ts, nodo, specie, sci, score, url, locale, bat, temp, pres, lat, lon, alt, modello, campione, file_wav) in cur.fetchall():
-        if MODO_LOCALE:  # prova sul PC: file della cartella audio/
-            audio = locale if locale and os.path.exists(os.path.join(CARTELLA, *locale.split("/"))) else None
+        if not mia(nodo):
+            continue
+        if MODO_LOCALE:  # prova sul PC: file della cartella audio/ (le pagine sono in una sottocartella)
+            audio = "../" + locale if locale and os.path.exists(os.path.join(CARTELLA, *locale.split("/"))) else None
         else:            # sito pubblico: solo i file gia' su archive.org
             audio = url
+        if not audio and ts in AUDIO_DIMOSTRATIVI:
+            audio = AUDIO_DIMOSTRATIVI[ts]
         if not audio and ts not in DIMOSTRATIVI:   # i canti veri compaiono solo con l'audio gia' pubblicato
             in_attesa += 1
             continue
@@ -947,11 +1043,13 @@ def esporta_dati(conn):
 
     for n in nodi.values():
         if n["lat"] is None:
-            n["lat"], n["lon"] = STAZIONE_DEFAULT["lat"], STAZIONE_DEFAULT["lon"]
+            n["lat"], n["lon"] = RIS["lat"], RIS["lon"]
 
     pacchetto = {
         "aggiornato": datetime.now().strftime(FORMATO_TS),
-        "stazione": STAZIONE_DEFAULT,
+        "stazione": {"lat": RIS["lat"], "lon": RIS["lon"]},
+        "riserva": {k: RIS.get(k) for k in ("sigla", "cartella", "nome", "nome_breve", "nome_mappa", "luogo",
+                                             "lat", "lon", "zoom", "ente", "ente_url")},
         "nodi": sorted(nodi.values(), key=lambda n: n["nodo"]),
         "specie": schede_specie(),
         "revisori": elenco_revisori(conn),
@@ -964,9 +1062,45 @@ def esporta_dati(conn):
     # versione .js: permette di aprire il sito anche con doppio clic, senza server
     with open(os.path.join(CARTELLA_DATI, "rilevamenti.js"), "w", encoding="utf-8") as f:
         f.write("window.BIRDSONG = " + testo + ";\n")
-    print(f"[OK] Sito: {len(rilevamenti)} canti pubblicati"
+    RIEPILOGO[RIS["sigla"]] = {"canti": len(rilevamenti), "specie": len({r["sci"] for r in rilevamenti}),
+                               "ultimo": ({"specie": rilevamenti[0]["specie"], "data": rilevamenti[0]["data"]}
+                                          if rilevamenti else None),
+                               "stazioni": len(nodi), "sci": sorted({r["sci"] for r in rilevamenti})}
+    print(f"[OK] {RIS['nome_breve']}: {len(rilevamenti)} canti pubblicati"
           + (f", {in_attesa} in attesa del file audio (compariranno dopo lo scarico dalla XIAO)" if in_attesa else "")
           + ("  [MODO LOCALE: non fare il push di questi dati]" if MODO_LOCALE else ""))
+
+
+RIEPILOGO = {}   # sigla riserva -> numeri per la home
+
+
+def esporta_riserva(conn, ris):
+    """Dati del sito di una riserva, in <cartella>/data/."""
+    global RIS, CARTELLA_DATI
+    RIS = ris
+    vecchia, CARTELLA_DATI = CARTELLA_DATI, os.path.join(CARTELLA, ris["cartella"], "data")
+    try:
+        esporta_dati(conn)
+        esporta_statistiche(conn)
+        esporta_radio(conn)
+    finally:
+        CARTELLA_DATI = vecchia
+
+
+def esporta_home():
+    """data/riserve.js: elenco delle riserve con i numeri principali, per la home del sito."""
+    elenco, tutte = [], set()
+    for r in RISERVE:
+        e = {k: r.get(k) for k in ("sigla", "cartella", "nome", "nome_breve", "nome_mappa", "luogo", "lat", "lon",
+                                   "ente", "ente_url", "ambiente", "descrizione")}
+        e.update(RIEPILOGO.get(r["sigla"], {}))
+        tutte.update(e.pop("sci", []))
+        elenco.append(e)
+    os.makedirs(CARTELLA_DATI, exist_ok=True)
+    pacchetto = {"aggiornato": datetime.now().strftime(FORMATO_TS), "specie_totali": len(tutte), "riserve": elenco}
+    with open(os.path.join(CARTELLA_DATI, "riserve.js"), "w", encoding="utf-8") as f:
+        f.write("window.BIRDSONG_RISERVE = " + json.dumps(pacchetto, ensure_ascii=False, indent=1) + ";\n")
+    print(f"[OK] Home: {len(elenco)} riserve")
 
 
 # ---------------------------------------------------------------- copia di sicurezza sul Raspberry
@@ -1072,9 +1206,9 @@ if __name__ == "__main__":
         importa_audio(conn)
         importa_verifiche(conn)
         carica_su_archive(conn)
-        esporta_dati(conn)
-        esporta_statistiche(conn)
-        esporta_radio(conn)
+        for ris in RISERVE:
+            esporta_riserva(conn, ris)
+        esporta_home()
     finally:
         conn.close()
     backup_raspberry()

@@ -65,7 +65,7 @@ if errorlevel 1 (
 echo.
 
 echo [4/4] Pubblicazione su GitHub
-git add data birdsong_history.db birdsong_log.csv
+git add data torre-flavia/data canale-monterano/data birdsong_history.db birdsong_log.csv
 if exist telemetria.csv git add telemetria.csv
 if exist radio.csv git add radio.csv
 git diff --cached --quiet
