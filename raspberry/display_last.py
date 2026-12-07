@@ -19,7 +19,7 @@ LINEA = "=" * 36
 # Per aggiungere una riserva basta una riga: (sigla della stazione, nome sul display, max 30 caratteri).
 STAZIONI = [
     ("TF01", "Palude di Torre Flavia"),
-    ("CN01", "Canale Monterano"),
+    ("CM01", "Canale Monterano"),
 ]
 ALTERNANZA_S = 20
 

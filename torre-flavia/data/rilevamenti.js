@@ -1,5 +1,5 @@
 window.BIRDSONG = {
- "aggiornato": "2026-12-06 18:33:27",
+ "aggiornato": "2026-12-07 10:54:42",
  "stazione": {
   "lat": 41.9597,
   "lon": 12.05215

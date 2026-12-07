@@ -21,7 +21,7 @@
   "colonna_presenza": "presenza"
  },
  {
-  "sigla": "cn",
+  "sigla": "cm",
   "cartella": "canale-monterano",
   "nome": "Riserva Naturale Regionale Monterano",
   "nome_breve": "Riserva di Monterano",
@@ -39,6 +39,6 @@
   "ambiente": "Boschi collinari, forre vulcaniche, prato-pascoli e fiume Mignone",
   "descrizione": "Poco più di 1.000 ettari nella Tuscia Romana, tra i Monti della Tolfa e i Monti Sabatini: boschi, forre di tufo, pascoli e il fiume Mignone.",
   "archive_prefisso": "birdsongtech-monterano",
-  "colonna_presenza": "presenza_cn"
+  "colonna_presenza": "presenza_cm"
  }
 ]

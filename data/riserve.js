@@ -1,5 +1,5 @@
 window.BIRDSONG_RISERVE = {
- "aggiornato": "2026-12-06 18:33:27",
+ "aggiornato": "2026-12-07 10:54:43",
  "specie_totali": 4,
  "riserve": [
   {
@@ -24,7 +24,7 @@ window.BIRDSONG_RISERVE = {
    "stazioni": 1
   },
   {
-   "sigla": "cn",
+   "sigla": "cm",
    "cartella": "canale-monterano",
    "nome": "Riserva Naturale Regionale Monterano",
    "nome_breve": "Riserva di Monterano",

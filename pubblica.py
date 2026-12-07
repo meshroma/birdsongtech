@@ -100,8 +100,8 @@ SITO = "https://meshroma.github.io/birdsongtech/"          # indirizzo diretto d
 BACKUP_PI = True                               # False = nessuna copia
 BACKUP_PI_HOST = "pi@192.168.1.100"
 BACKUP_PI_CARTELLA = "/home/pi/birdsongtech_backup"
-# cosa copiare: audio (solo i file nuovi) + database, CSV, documenti, presentazione, verifiche
-BACKUP_CARTELLE = ["audio", "docs", "presentazione", "verifiche", "lotti"]
+# cosa copiare: audio (solo i file nuovi) + database, CSV, documenti (con la presentazione, in docs/presentazione dal 6/12/2026), verifiche
+BACKUP_CARTELLE = ["audio", "docs", "verifiche", "lotti"]
 BACKUP_FILE = ["birdsong_history.db", "birdsong_log.csv", "telemetria.csv", "radio.csv"]
 
 # ---- trasmissione dati (pagina trasmissione.html)

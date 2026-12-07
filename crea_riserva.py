@@ -1,7 +1,7 @@
 """
 birdsongtech - crea le pagine del sito per una nuova riserva.
 
-Uso:  python crea_riserva.py <sigla>        es.  python crea_riserva.py cn
+Uso:  python crea_riserva.py <sigla>        es.  python crea_riserva.py cm
       python crea_riserva.py <sigla> --sovrascrivi   (rifa' anche le pagine gia' presenti)
 
 1. aggiungi la riserva in riserve.json (sigla, cartella, nomi, coordinate, ente, ...);

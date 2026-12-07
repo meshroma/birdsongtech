@@ -1,11 +1,11 @@
 window.BIRDSONG = {
- "aggiornato": "2026-12-06 18:33:27",
+ "aggiornato": "2026-12-07 10:54:43",
  "stazione": {
   "lat": 42.1341,
   "lon": 12.07574
  },
  "riserva": {
-  "sigla": "cn",
+  "sigla": "cm",
   "cartella": "canale-monterano",
   "nome": "Riserva Naturale Regionale Monterano",
   "nome_breve": "Riserva di Monterano",
