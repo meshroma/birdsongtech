@@ -21,7 +21,7 @@ STAZIONI = [
     ("TF01", "Palude di Torre Flavia"),
     ("CM01", "Canale Monterano"),
 ]
-ALTERNANZA_S = 20
+ALTERNANZA_S = 15
 
 
 def leggi_righe():

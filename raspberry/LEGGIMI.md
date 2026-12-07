@@ -77,6 +77,6 @@ Il gateway manda alla stazione in campo l'ora del Raspberry, che a sua volta la 
 - Una nuova stazione in campo: aggiungi una riga a `stazioni.csv`.
 
 ## Display con più stazioni (dic 2026)
-`display_last.py` mostra una schermata per stazione, alternate ogni 20 s (`ALTERNANZA_S`).
+`display_last.py` mostra una schermata per stazione, alternate ogni 15 s (`ALTERNANZA_S`).
 Le stazioni sono nella lista `STAZIONI` in cima al file: per una nuova riserva basta aggiungere una riga, es. `("CM01", "Canale Monterano")`.
 Una stazione che non ha ancora trasmesso mostra "in attesa di dati". Copia precedente in `prove/display_last_prima_CN01.py`.
