@@ -1,6 +1,6 @@
 # birdsongtech
 
-Monitoraggio bioacustico automatico degli uccelli nel **Monumento Naturale Palude di Torre Flavia** (Ladispoli, Roma), con un archivio pubblico dove chiunque può cercare, ascoltare e vedere in 3D i canti registrati.
+Monitoraggio bioacustico automatico degli uccelli proposto ai gestori del **Monumento Naturale Palude di Torre Flavia** (Ladispoli, Roma) e della Riserva Naturale di Canale Monterano (Roma), con un archivio pubblico dove chiunque può cercare, ascoltare e vedere in 3D i canti registrati.
 
 - Sito: [www.birdsongtech.it](https://www.birdsongtech.it)
 - Contatti: info@birdsongtech.it
@@ -9,7 +9,7 @@ Monitoraggio bioacustico automatico degli uccelli nel **Monumento Naturale Palud
 
 1. **Ascolto**: un microfono collegato a una scheda XIAO ESP32-S3 Sense registra di continuo.
 2. **Riconoscimento**: il modello AI a bordo salva il `.wav` quando riconosce una specie con una confidenza sopra la soglia impostata (85-90%).
-3. **Trasmissione**: due volte al giorno una scheda Heltec V4, che gestisce anche la ricarica dal pannello solare, invia il log dei riconoscimenti via LoRa (Meshtastic, canale privato).
+3. **Trasmissione**: due volte al giorno una scheda Heltec V4, invia il log dei riconoscimenti via LoRa (Meshtastic, canale privato).
 4. **Raccolta**: alla base una scheda Heltec V3 riceve il log e lo passa via seriale a un Raspberry Pi 3.
 5. **Scarico**: in riserva si scaricano i `.wav` dalla XIAO via Bluetooth o Wi-Fi e se ne libera la memoria.
 6. **Pubblicazione**: sul PC di casa `aggiorna_birdsong.bat` fa tutto il resto.
@@ -52,4 +52,4 @@ Monitoraggio bioacustico automatico degli uccelli nel **Monumento Naturale Palud
 - Foto delle specie: autori vari, Wikimedia Commons, licenze indicate sotto ogni foto.
 - Elenco delle specie: Battisti C., Cento M., Fraticelli F., Hueting S., Muratore S. (2021), checklist dei vertebrati della ZPS Palude di Torre Flavia.
 - [three.js](https://threejs.org) (licenza MIT), [Leaflet](https://leafletjs.com) (BSD-2), mappe © contributori di OpenStreetMap.
-- Area protetta gestita dalla Città Metropolitana di Roma Capitale, che ringraziamo.
+- Aree protette gestite dalla Città Metropolitana di Roma Capitale e dal Comune di Canale Monterano, che ringraziamo.
